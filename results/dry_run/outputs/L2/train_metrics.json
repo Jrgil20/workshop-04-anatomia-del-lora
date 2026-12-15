@@ -1,0 +1,281 @@
+{
+  "schema_version": "exp04.train_metrics/v1",
+  "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+  "run_id": "L2",
+  "description": "LoRA estándar moderno: todas las lineales",
+  "dry_run": true,
+  "created_at": "2026-12-15T14:54:57+00:00",
+  "seed": 42,
+  "git": {
+    "commit": "7c478efd9e480ea9991425ebd92abe97ecbbedf4",
+    "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora"
+  },
+  "hardware_snapshot": {
+    "memory": {
+      "total_ram_gb": 15.226,
+      "used_ram_gb": 6.267,
+      "available_ram_gb": 8.959,
+      "psutil_available_gb": 8.959,
+      "swap_total_gb": 19.225,
+      "swap_free_gb": 19.225,
+      "source": "/proc/meminfo MemAvailable + psutil.virtual_memory"
+    },
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "device": "cpu",
+  "bf16_used": false,
+  "model": {
+    "resolution": {
+      "model_ref": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model",
+      "source": "explicit_local_dir",
+      "local_files_only": true,
+      "exists_locally": true
+    },
+    "tiny_model_marker": {
+      "kind": "tiny_random_qwen3config_cpu_dry_run_only",
+      "random_init": true,
+      "seed": 42,
+      "created_at": "2026-12-15T14:53:21+00:00",
+      "params": 205184,
+      "config": {
+        "vocab_size": 2048,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "num_hidden_layers": 2,
+        "num_attention_heads": 4,
+        "num_key_value_heads": 2,
+        "head_dim": 16
+      },
+      "note": "Randomly initialized tiny Qwen3Config for CPU pipeline dry-runs; NOT real model weights."
+    },
+    "load_seconds": 0.0613,
+    "torch_dtype": "float32_dry_run"
+  },
+  "tokenizer": {
+    "name_or_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model",
+    "class": "PreTrainedTokenizerFast",
+    "vocab_size": 2048,
+    "pad_token_id": 0,
+    "eos_token_id": 2,
+    "chat_template_sha256": "7049f5a123dc00ff1cc82d0b34741cf0bfebbe4fd6d58f2bf1222ad843593ab7"
+  },
+  "run_config": {
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "quant_4bit": false,
+    "base_precision": "bf16",
+    "bnb_4bit_quant_type": null,
+    "bnb_4bit_use_double_quant": null,
+    "bnb_4bit_compute_dtype": null
+  },
+  "config_assertions": {
+    "alpha_over_r": 2.0,
+    "effective_batch_size": 16,
+    "max_seq_length": 1024,
+    "num_train_epochs": 2.0,
+    "learning_rate": 0.0002,
+    "warmup_ratio": 0.05,
+    "lora_dropout": 0.05,
+    "eval_steps": 20,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "r": 16,
+    "lora_alpha": 32
+  },
+  "optimizer_requested": "adamw_torch",
+  "optimizer_used": "adamw_torch",
+  "optimizer_fallback_reason": null,
+  "quantization": {
+    "requested_4bit": false,
+    "applied": false,
+    "skipped_reason": null,
+    "nf4_merge_safety": "NEVER merge in-place on NF4 weights; dequantize to BF16 first (L4 never merged)."
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "alpha_over_r": 2.0,
+    "target_modules_requested": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "target_modules_matched": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "lora_module_count": 56,
+    "print_trainable_parameters": "trainable params: 32,768 || all params: 237,952 || trainable%: 13.7708"
+  },
+  "trainable_params_count": 32768,
+  "total_params_count": 237952,
+  "trainable_params_pct": 13.770845,
+  "adapter_size_mb": 0.254274,
+  "adapter_bytes": 266626,
+  "adapter_files": {
+    "README.md": 5430,
+    "adapter_config.json": 1318,
+    "adapter_model.safetensors": 134616,
+    "chat_template.jinja": 532,
+    "special_tokens_map.json": 513,
+    "tokenizer.json": 123319,
+    "tokenizer_config.json": 898
+  },
+  "peak_cuda_allocated_gb": 0.0,
+  "peak_cuda_reserved_gb": 0.0,
+  "peak_process_rss_gb": 0.667885,
+  "peak_unified_rss_gb": 0.667885,
+  "peak_memory_gb": 0.667885,
+  "memory_telemetry": {
+    "baseline_rss_gb": 0.470032,
+    "peak_process_rss_gb": 0.667885,
+    "peak_cuda_allocated_gb": 0.0,
+    "peak_cuda_reserved_gb": 0.0,
+    "peak_unified_rss_gb": 0.667885,
+    "peak_memory_gb": 0.667885,
+    "unified_formula": "peak_process_rss_gb + peak_cuda_allocated_gb (conservative upper bound)",
+    "samples": 13
+  },
+  "train_runtime_sec": 0.9482,
+  "trainer_reported_train_runtime": 0.7328,
+  "avg_epoch_time_sec": 1.8964,
+  "epochs_completed": 0.5,
+  "global_step": 2,
+  "steps_per_epoch": 4,
+  "effective_batch_size": 16,
+  "max_steps_override": 2,
+  "logging_steps_effective": 1,
+  "train_loss_curve": [
+    {
+      "step": 1,
+      "epoch": 0.25,
+      "loss": 7.6441
+    },
+    {
+      "step": 2,
+      "epoch": 0.5,
+      "loss": 7.6308
+    }
+  ],
+  "eval_loss_curve": [
+    {
+      "step": 2,
+      "epoch": 0.5,
+      "eval_loss": 7.636733531951904
+    }
+  ],
+  "eval_steps_configured": 20,
+  "min_eval_loss": 7.636733531951904,
+  "final_eval_loss": 7.636733531951904,
+  "final_eval_metrics": {
+    "eval_loss": 7.636733531951904,
+    "eval_runtime": 0.0785,
+    "eval_samples_per_second": 152.924,
+    "eval_steps_per_second": 38.231,
+    "epoch": 0.5
+  },
+  "early_stop_triggered": false,
+  "early_stop_monitor": {
+    "rule": "flag if eval_loss increases for 2 consecutive evaluations",
+    "triggered": false,
+    "halting_enabled": false
+  },
+  "data": {
+    "train_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/train.jsonl",
+    "val_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/val.jsonl",
+    "train_samples_used": 64,
+    "val_samples_used": 12,
+    "max_seq_length": 1024
+  },
+  "loss_masking": {
+    "verified": true,
+    "all_system_user_tokens_neg100": true,
+    "train_rows_checked": 64,
+    "val_rows_checked": 12,
+    "sample_checks": [
+      {
+        "id": "train-000001",
+        "multi_turn": true,
+        "full_token_length": 206,
+        "truncated": false,
+        "labeled_tokens": 41,
+        "masked_tokens": 165,
+        "system_user_all_masked": true,
+        "verified": true
+      },
+      {
+        "id": "train-000002",
+        "multi_turn": true,
+        "full_token_length": 187,
+        "truncated": false,
+        "labeled_tokens": 37,
+        "masked_tokens": 150,
+        "system_user_all_masked": true,
+        "verified": true
+      },
+      {
+        "id": "train-000003",
+        "multi_turn": false,
+        "full_token_length": 141,
+        "truncated": false,
+        "labeled_tokens": 62,
+        "masked_tokens": 79,
+        "system_user_all_masked": true,
+        "verified": true
+      },
+      {
+        "id": "val-000001",
+        "multi_turn": true,
+        "full_token_length": 194,
+        "truncated": false,
+        "labeled_tokens": 75,
+        "masked_tokens": 119,
+        "system_user_all_masked": true,
+        "verified": true
+      },
+      {
+        "id": "val-000002",
+        "multi_turn": true,
+        "full_token_length": 301,
+        "truncated": false,
+        "labeled_tokens": 140,
+        "masked_tokens": 161,
+        "system_user_all_masked": true,
+        "verified": true
+      }
+    ],
+    "assertion": "labels == -100 on system+user tokens; unit-tested in test_exp04_common.py"
+  },
+  "labels_neg100_assertion_passed": true,
+  "gradient_checkpointing_enabled": true,
+  "dry_run_note": "Tiny randomly initialized Qwen3Config CPU pipeline test; NOT real model quality results."
+}

@@ -1,0 +1,16 @@
+run_id: L3
+description: "LoRA rango alto r=64: todas las lineales"
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+quant_4bit: false
+base_precision: bf16
+optimizer: adamw_torch

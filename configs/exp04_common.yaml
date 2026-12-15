@@ -1,0 +1,76 @@
+# EXP-04 shared configuration — LoRA Anatomy (rank, layers, QLoRA, merge)
+# Frozen constants shared by L1-L4 per spark-implementation-plan.md.
+experiment: exp-04-anatomia-del-lora-rango-capas-y-qlora
+seed: 42
+
+# Model resolution: explicit config/flag -> Spark local BF16 dir -> HF id (local_files_only).
+model_id: Qwen/Qwen3-4B-Instruct-2507
+spark_local_model_path: /home/ucab-spark1/models/qwen3-4b-instruct
+model_path: null  # optional explicit override (local directory or HF repo id)
+local_files_only: true
+
+# Frozen training constants (asserted in 02_train_lora.py).
+max_seq_length: 1024
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+effective_batch_size: 16
+num_train_epochs: 2
+learning_rate: 0.0002
+warmup_ratio: 0.05
+lr_scheduler_type: cosine
+weight_decay: 0.0
+lora_dropout: 0.05
+alpha_over_r_required: 2.0
+gradient_checkpointing: true
+bf16: true
+bf16_cpu_dry_run: false
+max_grad_norm: 1.0
+logging_steps: 5
+eval_steps: 20
+per_device_eval_batch_size: 4
+eval_accumulation_steps: 1
+save_strategy: "no"
+report_to: "none"
+
+# Optimizers: BF16 LoRA uses adamw_torch; L4 QLoRA defaults to paged_adamw_8bit.
+optimizer_bf16: adamw_torch
+optimizer_qlora: paged_adamw_8bit
+optimizer_qlora_fallback: adamw_torch
+
+# Generation / evaluation defaults.
+eval_max_new_tokens: 160
+eval_batch_size: 4
+canary_max_new_tokens: 64
+eval_limit: 300
+
+# Frozen data splits.
+data:
+  train_path: data/train.jsonl
+  val_path: data/val.jsonl
+  train_size: 2500
+  val_size: 300
+  license: CC-BY-4.0
+  source: deterministic_synthetic_exp04_structural_json_v1
+
+# Layout.
+outputs_dir: outputs
+reports_dir: reports
+results_dir: results
+
+# Pre-flight memory gate (live MemAvailable, never a cached snapshot).
+preflight:
+  min_available_ram_gb: 60.0
+  safe_memory_ceiling_gb: 60.0
+
+# Fixed 5-prompt general reasoning / instruction-following canary suite (temp=0).
+canary_prompts:
+  - id: math_add
+    prompt: "What is 17 + 25? Answer with just the number."
+  - id: list_colors
+    prompt: "List three primary colors, separated by commas."
+  - id: reverse_word
+    prompt: "Reverse the word 'stressed' letter by letter."
+  - id: syllogism
+    prompt: "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no."
+  - id: json_status
+    prompt: "Reply with only a JSON object containing exactly the key 'status' with value 'ok'."

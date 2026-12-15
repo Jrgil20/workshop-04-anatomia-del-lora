@@ -1,0 +1,16 @@
+run_id: L2
+description: "LoRA estándar moderno: todas las lineales"
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+quant_4bit: false
+base_precision: bf16
+optimizer: adamw_torch

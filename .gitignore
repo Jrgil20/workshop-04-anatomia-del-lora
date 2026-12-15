@@ -6,3 +6,5 @@ __pycache__/
 *.gguf
 *.safetensors
 *.bin
+.cache/
+results/dry_run/tiny_model/

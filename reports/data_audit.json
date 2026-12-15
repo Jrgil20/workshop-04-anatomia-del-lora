@@ -1,0 +1,578 @@
+{
+  "schema_version": "exp04.data_audit/v1",
+  "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+  "generated_at": "2026-12-15T14:52:38+00:00",
+  "seed": 42,
+  "dry_run": false,
+  "provenance": {
+    "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+    "source": "deterministic_synthetic_exp04_structural_json_v1",
+    "license": "CC-BY-4.0",
+    "seed": 42,
+    "train_size": 2500,
+    "val_size": 300,
+    "origin": "Original synthetic technical JSON/tool-extraction dataset generated deterministically by exp-04 src/01_prepare_and_audit_data.py; no third-party corpus, no user data.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "EXP-04 Lab IA Local SLM suite (UCAB Applied AI) synthetic generator",
+    "task_families": [
+      "tool_call",
+      "error_triage",
+      "code_classification",
+      "config_extraction",
+      "api_request_parse",
+      "schema_validation",
+      "log_summary",
+      "sql_extraction"
+    ],
+    "generated_at": "2026-12-15T14:52:38+00:00",
+    "train_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/train.jsonl",
+    "val_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/val.jsonl",
+    "source_tag": "deterministic_synthetic_exp04_structural_json_v1",
+    "generator_sha256": "72bd14d2403e2b9c2c55b9be72f8e4b55cb70344c35486077853bdeeb923f774",
+    "dataset_module_sha256": "c68134526150b798f2948afb1655b128fb1bb825e14b055e59ba03c5b507c51c"
+  },
+  "dataset": {
+    "train_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/train.jsonl",
+    "val_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/val.jsonl",
+    "train_count": 2500,
+    "val_count": 300,
+    "train_sha256": "6c4968e867c719f9e3eb08794e4b8dd3773fc8a504db5cc596b39e9726a79990",
+    "val_sha256": "9abc0602beecdc16fce61c21b0fe8fe9bd843260bfe50e6af81543f59e44431a",
+    "total_bytes": 3270957,
+    "schema_keys": [
+      "gold",
+      "id",
+      "license",
+      "messages",
+      "multi_turn",
+      "source",
+      "task_family"
+    ],
+    "task_family_counts": {
+      "api_request_parse": 277,
+      "code_classification": 391,
+      "config_extraction": 374,
+      "error_triage": 387,
+      "log_summary": 171,
+      "schema_validation": 257,
+      "sql_extraction": 275,
+      "tool_call": 668
+    },
+    "train_task_family_counts": {
+      "api_request_parse": 246,
+      "code_classification": 351,
+      "config_extraction": 328,
+      "error_triage": 341,
+      "log_summary": 154,
+      "schema_validation": 237,
+      "sql_extraction": 247,
+      "tool_call": 596
+    },
+    "val_task_family_counts": {
+      "api_request_parse": 31,
+      "code_classification": 40,
+      "config_extraction": 46,
+      "error_triage": 46,
+      "log_summary": 17,
+      "schema_validation": 20,
+      "sql_extraction": 28,
+      "tool_call": 72
+    }
+  },
+  "dedup": {
+    "train_count": 2500,
+    "val_count": 300,
+    "train_sha256": "6c4968e867c719f9e3eb08794e4b8dd3773fc8a504db5cc596b39e9726a79990",
+    "val_sha256": "9abc0602beecdc16fce61c21b0fe8fe9bd843260bfe50e6af81543f59e44431a",
+    "train_unique_ids": 2500,
+    "val_unique_ids": 300,
+    "id_overlap": 0,
+    "exact_normalized_text_overlap": 0,
+    "exact_gold_overlap": 0,
+    "within_train_exact_duplicates": 0,
+    "within_val_exact_duplicates": 0,
+    "near_duplicate_method": "lowercase alphanumeric word tokens; 5-gram shingle Jaccard; threshold >= 0.80",
+    "near_duplicate_threshold": 0.8,
+    "near_duplicate_val_vs_train_pairs": 0,
+    "max_val_train_jaccard": 0.55,
+    "worst_val_pair_id": "val-000254",
+    "within_val_near_duplicate_count": 0,
+    "train_val_intersection_count": 0,
+    "pass": true
+  },
+  "gate1_prefix_entropy": {
+    "threshold_pct": 10.0,
+    "definition": "max over full-content regex words, assistant regex words, first-user words, and whitespace first-3 words",
+    "all": {
+      "max_prefix_pct": 4.4643,
+      "top3_prefix_full_content_pct": 4.4643,
+      "top3_prefix_full_content": {
+        "prefix": "keep the answer",
+        "count": 125,
+        "total": 2800,
+        "pct": 4.4643,
+        "distinct_prefixes": 30
+      },
+      "top3_prefix_first3_whitespace_pct": 4.4643,
+      "top3_prefix_first3_whitespace": {
+        "prefix": "keep the answer",
+        "count": 125,
+        "total": 2800,
+        "pct": 4.4643,
+        "distinct_prefixes": 30
+      },
+      "top3_prefix_assistant_pct": 0.8571,
+      "top3_prefix_assistant": {
+        "prefix": "validation valid false",
+        "count": 24,
+        "total": 2800,
+        "pct": 0.8571,
+        "distinct_prefixes": 1564
+      },
+      "top3_prefix_first_user_pct": 2.8214,
+      "top3_prefix_first_user": {
+        "prefix": "i need an",
+        "count": 79,
+        "total": 2800,
+        "pct": 2.8214,
+        "distinct_prefixes": 94
+      }
+    },
+    "train": {
+      "max_prefix_pct": 4.32,
+      "top3_prefix_full_content_pct": 4.32,
+      "top3_prefix_full_content": {
+        "prefix": "keep the answer",
+        "count": 108,
+        "total": 2500,
+        "pct": 4.32,
+        "distinct_prefixes": 30
+      },
+      "top3_prefix_first3_whitespace_pct": 4.32,
+      "top3_prefix_first3_whitespace": {
+        "prefix": "keep the answer",
+        "count": 108,
+        "total": 2500,
+        "pct": 4.32,
+        "distinct_prefixes": 30
+      },
+      "top3_prefix_assistant_pct": 0.8,
+      "top3_prefix_assistant": {
+        "prefix": "validation valid false",
+        "count": 20,
+        "total": 2500,
+        "pct": 0.8,
+        "distinct_prefixes": 1443
+      },
+      "top3_prefix_first_user_pct": 2.92,
+      "top3_prefix_first_user": {
+        "prefix": "i need an",
+        "count": 73,
+        "total": 2500,
+        "pct": 2.92,
+        "distinct_prefixes": 94
+      }
+    },
+    "val": {
+      "max_prefix_pct": 5.6667,
+      "top3_prefix_full_content_pct": 5.6667,
+      "top3_prefix_full_content": {
+        "prefix": "keep the answer",
+        "count": 17,
+        "total": 300,
+        "pct": 5.6667,
+        "distinct_prefixes": 30
+      },
+      "top3_prefix_first3_whitespace_pct": 5.6667,
+      "top3_prefix_first3_whitespace": {
+        "prefix": "keep the answer",
+        "count": 17,
+        "total": 300,
+        "pct": 5.6667,
+        "distinct_prefixes": 30
+      },
+      "top3_prefix_assistant_pct": 1.3333,
+      "top3_prefix_assistant": {
+        "prefix": "checked true violations",
+        "count": 4,
+        "total": 300,
+        "pct": 1.3333,
+        "distinct_prefixes": 272
+      },
+      "top3_prefix_first_user_pct": 3.3333,
+      "top3_prefix_first_user": {
+        "prefix": "invoke the suitable",
+        "count": 10,
+        "total": 300,
+        "pct": 3.3333,
+        "distinct_prefixes": 75
+      }
+    },
+    "top3_prefix_pct": 4.4643,
+    "pass": true
+  },
+  "gate2_pacing": {
+    "threshold_multi_turn_pct": 35.0,
+    "all": {
+      "count": 2800,
+      "multi_turn_count": 1120,
+      "multi_turn_pct": 40.0,
+      "varied_length_examples_pct": 11.75,
+      "assistant_turn_word_length_min": 1,
+      "assistant_turn_word_length_median": 1.0,
+      "assistant_turn_word_length_max": 37,
+      "distinct_length_buckets": 2,
+      "modal_length_bucket": 0,
+      "length_buckets_20w": {
+        "0": 3429,
+        "20": 491
+      }
+    },
+    "train": {
+      "count": 2500,
+      "multi_turn_count": 1000,
+      "multi_turn_pct": 40.0,
+      "varied_length_examples_pct": 11.72,
+      "assistant_turn_word_length_min": 1,
+      "assistant_turn_word_length_median": 1.0,
+      "assistant_turn_word_length_max": 37,
+      "distinct_length_buckets": 2,
+      "modal_length_bucket": 0,
+      "length_buckets_20w": {
+        "0": 3057,
+        "20": 443
+      }
+    },
+    "val": {
+      "count": 300,
+      "multi_turn_count": 120,
+      "multi_turn_pct": 40.0,
+      "varied_length_examples_pct": 12.0,
+      "assistant_turn_word_length_min": 1,
+      "assistant_turn_word_length_median": 1.0,
+      "assistant_turn_word_length_max": 37,
+      "distinct_length_buckets": 2,
+      "modal_length_bucket": 0,
+      "length_buckets_20w": {
+        "0": 372,
+        "20": 48
+      }
+    },
+    "multi_turn_pct": 40.0,
+    "varied_length_examples_word_pct": 11.75,
+    "varied_length_turns_pct": 45.5357,
+    "pass": true,
+    "assistant_token_length_tiers": {
+      "short_lt40": 772,
+      "medium_40_89": 1525,
+      "long_ge90": 503
+    },
+    "varied_length_tokens_pct": 45.5357
+  },
+  "token_lengths": {
+    "max_seq_length": 1024,
+    "tokenizer": {
+      "resolution": {
+        "tokenizer_ref": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/.cache/qwen3-tokenizer",
+        "source": "explicit",
+        "local_files_only": true,
+        "exists_locally": true
+      },
+      "name_or_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/.cache/qwen3-tokenizer",
+      "class": "Qwen2TokenizerFast",
+      "vocab_size": 151669,
+      "pad_token_id": 151643,
+      "eos_token_id": 151645,
+      "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+    },
+    "train": {
+      "full_conversation": {
+        "bins": [
+          "0-127",
+          "128-255",
+          "256-511",
+          "512-767",
+          "768-1023",
+          "1024-1535",
+          "1536-2047",
+          ">=2048"
+        ],
+        "counts": [
+          637,
+          1698,
+          165,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 2500,
+        "min": 72,
+        "mean": 167.81,
+        "median": 164.0,
+        "p95": 262,
+        "max": 363,
+        "over_1024": 0
+      },
+      "assistant_supervised": {
+        "bins": [
+          "0-31",
+          "32-63",
+          "64-127",
+          "128-255",
+          "256-511",
+          "512-1023",
+          ">=1024"
+        ],
+        "counts": [
+          358,
+          1129,
+          902,
+          111,
+          0,
+          0,
+          0
+        ],
+        "count": 2500,
+        "min": 14,
+        "mean": 61.14,
+        "median": 55.0,
+        "p95": 123,
+        "max": 195,
+        "over_1024": 0
+      },
+      "assistant_token_length_tiers": {
+        "short_lt40": 693,
+        "medium_40_89": 1357,
+        "long_ge90": 450
+      },
+      "assistant_token_length_varied_turns_pct": 45.72,
+      "over_max_seq_length_count": 0,
+      "over_max_seq_length_pct": 0.0,
+      "all_masking_verified": true
+    },
+    "val": {
+      "full_conversation": {
+        "bins": [
+          "0-127",
+          "128-255",
+          "256-511",
+          "512-767",
+          "768-1023",
+          "1024-1535",
+          "1536-2047",
+          ">=2048"
+        ],
+        "counts": [
+          75,
+          209,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 300,
+        "min": 75,
+        "mean": 169.68,
+        "median": 171.0,
+        "p95": 257,
+        "max": 359,
+        "over_1024": 0
+      },
+      "assistant_supervised": {
+        "bins": [
+          "0-31",
+          "32-63",
+          "64-127",
+          "128-255",
+          "256-511",
+          "512-1023",
+          ">=1024"
+        ],
+        "counts": [
+          39,
+          132,
+          114,
+          15,
+          0,
+          0,
+          0
+        ],
+        "count": 300,
+        "min": 16,
+        "mean": 62.39,
+        "median": 57.0,
+        "p95": 127,
+        "max": 189,
+        "over_1024": 0
+      },
+      "assistant_token_length_tiers": {
+        "short_lt40": 79,
+        "medium_40_89": 168,
+        "long_ge90": 53
+      },
+      "assistant_token_length_varied_turns_pct": 44.0,
+      "over_max_seq_length_count": 0,
+      "over_max_seq_length_pct": 0.0,
+      "all_masking_verified": true
+    }
+  },
+  "loss_masking": {
+    "verified": true,
+    "method": "labels=-100 on all system/user tokens (headers, content, delimiters) and trailing assistant newline; labels=input_ids on assistant content + <|im_end|>",
+    "checked_examples": 2800,
+    "all_system_user_tokens_neg100": true,
+    "sample_verifications": [
+      {
+        "id": "train-000001",
+        "multi_turn": true,
+        "full_token_length": 195,
+        "truncated": false,
+        "labeled_tokens": 38,
+        "masked_tokens": 157,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 80.513
+      },
+      {
+        "id": "train-000002",
+        "multi_turn": true,
+        "full_token_length": 182,
+        "truncated": false,
+        "labeled_tokens": 37,
+        "masked_tokens": 145,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 79.67
+      },
+      {
+        "id": "train-000003",
+        "multi_turn": false,
+        "full_token_length": 112,
+        "truncated": false,
+        "labeled_tokens": 44,
+        "masked_tokens": 68,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 60.714
+      },
+      {
+        "id": "train-000005",
+        "multi_turn": true,
+        "full_token_length": 267,
+        "truncated": false,
+        "labeled_tokens": 108,
+        "masked_tokens": 159,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 59.551
+      },
+      {
+        "id": "train-000008",
+        "multi_turn": true,
+        "full_token_length": 184,
+        "truncated": false,
+        "labeled_tokens": 83,
+        "masked_tokens": 101,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 54.891
+      },
+      {
+        "id": "train-000011",
+        "multi_turn": true,
+        "full_token_length": 169,
+        "truncated": false,
+        "labeled_tokens": 71,
+        "masked_tokens": 98,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 57.988
+      },
+      {
+        "id": "val-000001",
+        "multi_turn": true,
+        "full_token_length": 192,
+        "truncated": false,
+        "labeled_tokens": 79,
+        "masked_tokens": 113,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 58.854
+      },
+      {
+        "id": "val-000002",
+        "multi_turn": true,
+        "full_token_length": 240,
+        "truncated": false,
+        "labeled_tokens": 95,
+        "masked_tokens": 145,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 60.417
+      },
+      {
+        "id": "val-000003",
+        "multi_turn": false,
+        "full_token_length": 152,
+        "truncated": false,
+        "labeled_tokens": 57,
+        "masked_tokens": 95,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 62.5
+      },
+      {
+        "id": "val-000005",
+        "multi_turn": true,
+        "full_token_length": 171,
+        "truncated": false,
+        "labeled_tokens": 73,
+        "masked_tokens": 98,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 57.31
+      },
+      {
+        "id": "val-000008",
+        "multi_turn": true,
+        "full_token_length": 271,
+        "truncated": false,
+        "labeled_tokens": 135,
+        "masked_tokens": 136,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 50.185
+      },
+      {
+        "id": "val-000011",
+        "multi_turn": true,
+        "full_token_length": 257,
+        "truncated": false,
+        "labeled_tokens": 101,
+        "masked_tokens": 156,
+        "system_user_all_masked": true,
+        "verified": true,
+        "masked_fraction_pct": 60.7
+      }
+    ]
+  },
+  "build_stats": {
+    "skipped_train_dups": 0,
+    "skipped_val_dups": 10,
+    "max_val_train_jaccard": 0.55,
+    "near_dup_threshold": 0.8
+  },
+  "checks": {
+    "counts_exact": true,
+    "dedup_pass": true,
+    "gate1_pass": true,
+    "gate2_pass": true,
+    "loss_masking_pass": true,
+    "overall_pass": true
+  },
+  "errors": []
+}

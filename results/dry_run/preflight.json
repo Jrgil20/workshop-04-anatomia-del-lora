@@ -1,0 +1,169 @@
+{
+  "schema_version": "exp04.preflight/v1",
+  "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+  "checked_at": "2026-12-15T14:53:18+00:00",
+  "cpu_safe": true,
+  "dry_run": true,
+  "seed": 42,
+  "min_available_ram_gb_threshold": 60.0,
+  "git": {
+    "commit": "7c478efd9e480ea9991425ebd92abe97ecbbedf4",
+    "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora"
+  },
+  "hardware": {
+    "captured_at": "2026-12-15T14:53:18+00:00",
+    "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "machine": "x86_64",
+    "python_version": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+    "cpu_count": 8,
+    "memory": {
+      "total_ram_gb": 15.226,
+      "used_ram_gb": 6.05,
+      "available_ram_gb": 9.176,
+      "psutil_available_gb": 9.176,
+      "swap_total_gb": 19.225,
+      "swap_free_gb": 19.225,
+      "source": "/proc/meminfo MemAvailable + psutil.virtual_memory"
+    },
+    "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi       6.0Gi       1.4Gi       827Mi       9.8Gi       9.2Gi\nSwap:           19Gi          0B        19Gi",
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "psutil_version": "7.2.2",
+    "transformers_version": "4.57.6",
+    "peft_version": "0.22.0",
+    "datasets_version": "5.0.1",
+    "accelerate_version": "1.16.0",
+    "tokenizers_version": "0.22.2",
+    "safetensors_version": "0.8.0",
+    "sklearn_version": "1.10.0",
+    "numpy_version": "2.5.5",
+    "yaml_version": "6.0.5",
+    "bitsandbytes_version": null,
+    "nvidia_smi": null
+  },
+  "live_mem_available_gb": 9.176,
+  "ram_gate_pass": false,
+  "ram_gate_note": "Live MemAvailable=9.176 GiB vs plan threshold >= 60.0 GiB (read at run time, not a cached 67 GiB snapshot).",
+  "run_config_validation": {
+    "L1": {
+      "exists": true,
+      "invariants_ok": true,
+      "alpha_over_r": 2.0,
+      "r": 8,
+      "lora_alpha": 16
+    },
+    "L2": {
+      "exists": true,
+      "invariants_ok": true,
+      "alpha_over_r": 2.0,
+      "r": 16,
+      "lora_alpha": 32
+    },
+    "L3": {
+      "exists": true,
+      "invariants_ok": true,
+      "alpha_over_r": 2.0,
+      "r": 64,
+      "lora_alpha": 128
+    },
+    "L4": {
+      "exists": true,
+      "invariants_ok": true,
+      "alpha_over_r": 2.0,
+      "r": 16,
+      "lora_alpha": 32
+    }
+  },
+  "cuda_unavailable_expected": true,
+  "cpu_safe_note": "CPU-safe dry-run mode: CUDA unavailability and RAM<60.0 GiB are recorded as expected non-fatal conditions; tiny model only.",
+  "tiny_model_created": true,
+  "tiny_model_marker": {
+    "kind": "tiny_random_qwen3config_cpu_dry_run_only",
+    "random_init": true,
+    "seed": 42,
+    "created_at": "2026-12-15T14:53:21+00:00",
+    "params": 205184,
+    "config": {
+      "vocab_size": 2048,
+      "hidden_size": 64,
+      "intermediate_size": 128,
+      "num_hidden_layers": 2,
+      "num_attention_heads": 4,
+      "num_key_value_heads": 2,
+      "head_dim": 16
+    },
+    "note": "Randomly initialized tiny Qwen3Config for CPU pipeline dry-runs; NOT real model weights."
+  },
+  "tiny_model_forward": {
+    "tiny_model_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model",
+    "marker": {
+      "kind": "tiny_random_qwen3config_cpu_dry_run_only",
+      "random_init": true,
+      "seed": 42,
+      "created_at": "2026-12-15T14:53:21+00:00",
+      "params": 205184,
+      "config": {
+        "vocab_size": 2048,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "num_hidden_layers": 2,
+        "num_attention_heads": 4,
+        "num_key_value_heads": 2,
+        "head_dim": 16
+      },
+      "note": "Randomly initialized tiny Qwen3Config for CPU pipeline dry-runs; NOT real model weights."
+    },
+    "forward_ok": true,
+    "logits_shape": [
+      1,
+      37,
+      2048
+    ],
+    "sample_full_tokens": 37,
+    "sample_labeled_tokens": 6,
+    "sample_masked_tokens": 31,
+    "loss_masking_verified": true
+  },
+  "bitsandbytes": {
+    "available": false,
+    "version": null,
+    "smoke": "skipped_cpu_safe",
+    "error": "ModuleNotFoundError: No module named 'bitsandbytes'"
+  },
+  "model_resolution": {
+    "model_ref": "Qwen/Qwen3-4B-Instruct-2507",
+    "source": "hf_id_local_files_only",
+    "local_files_only": true,
+    "exists_locally": false,
+    "note": "Dry-run uses tiny random Qwen3Config model; resolved target model for reference only.",
+    "resolved_target_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "tiny_model_used": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model"
+  },
+  "packages": {
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_device_name": null,
+    "transformers_version": "4.57.6",
+    "peft_version": "0.22.0",
+    "datasets_version": "5.0.1",
+    "accelerate_version": "1.16.0",
+    "tokenizers_version": "0.22.2",
+    "safetensors_version": "0.8.0",
+    "sklearn_version": "1.10.0",
+    "numpy_version": "2.5.5",
+    "psutil_version": "7.2.2",
+    "bitsandbytes_version": null,
+    "yaml_version": "6.0.5"
+  },
+  "gates": {
+    "ram_gate_pass": false,
+    "cuda_available": false,
+    "bf16_supported": false,
+    "tiny_model_forward_ok": true,
+    "l4_bitsandbytes_nf4_ok": false,
+    "l4_bitsandbytes_note": "NF4 kernel smoke test requires Spark CUDA; validated in Phase 2 pre-flight",
+    "overall_pass": true
+  },
+  "status": "cpu_safe_dry_run_pass"
+}

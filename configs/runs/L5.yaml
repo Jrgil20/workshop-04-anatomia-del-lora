@@ -1,0 +1,10 @@
+run_id: L5
+description: "Merge benchmark: L2 PeftModel dinámico vs merge_and_unload()"
+source_run: L2
+adapter_subdir: adapter
+eval_limit: 300
+max_new_tokens: 128
+logit_samples: 10
+save_merged: true
+# NF4 safety: never merge in-place onto 4-bit NF4 base weights. Dequantize to BF16 first.
+nf4_merge_policy: "refuse merge on quantized/Nf4 modules; dequantize to BF16 before merge"

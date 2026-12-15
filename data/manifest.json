@@ -1,0 +1,38 @@
+{
+  "schema_version": "exp04.data_manifest/v1",
+  "generated_at": "2026-12-15T14:52:28+00:00",
+  "seed": 42,
+  "train_count": 2500,
+  "val_count": 300,
+  "train_sha256": "6c4968e867c719f9e3eb08794e4b8dd3773fc8a504db5cc596b39e9726a79990",
+  "val_sha256": "9abc0602beecdc16fce61c21b0fe8fe9bd843260bfe50e6af81543f59e44431a",
+  "source": "deterministic_synthetic_exp04_structural_json_v1",
+  "license": "CC-BY-4.0",
+  "provenance": {
+    "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+    "source": "deterministic_synthetic_exp04_structural_json_v1",
+    "license": "CC-BY-4.0",
+    "seed": 42,
+    "train_size": 2500,
+    "val_size": 300,
+    "origin": "Original synthetic technical JSON/tool-extraction dataset generated deterministically by exp-04 src/01_prepare_and_audit_data.py; no third-party corpus, no user data.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "EXP-04 Lab IA Local SLM suite (UCAB Applied AI) synthetic generator",
+    "task_families": [
+      "tool_call",
+      "error_triage",
+      "code_classification",
+      "config_extraction",
+      "api_request_parse",
+      "schema_validation",
+      "log_summary",
+      "sql_extraction"
+    ]
+  },
+  "build_stats": {
+    "skipped_train_dups": 0,
+    "skipped_val_dups": 10,
+    "max_val_train_jaccard": 0.55,
+    "near_dup_threshold": 0.8
+  }
+}
