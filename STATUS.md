@@ -27,3 +27,7 @@ Anatomía del LoRA: barrido L1 (`q,v` r=8), L2 (all-linear r=16), L3 (all-linear
 1. Reintentar smoke `bitsandbytes` (NF4 + `AdamW8bit` + `PagedAdamW8bit`) con `.cuda()`.
 2. Completar scripts 03–05 y cerrar dry-run CPU (`results/dry_run_report.json`).
 3. Fijar `requirements.lock` y correr L1–L5 en Spark (separar procesos para liberar memoria).
+
+## Actualización (cierre Cold Staging)
+
+Cold Staging completado: scripts, datasets auditados, `requirements.lock` y `results/dry_run_report.json` presentes. Dry-run CPU/mock ejecutado; NO hubo ejecución real en Spark. Próximo paso: Hot Burst en `dgx-spark` cuando se retome.
