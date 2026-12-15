@@ -1,0 +1,177 @@
+{
+  "schema_version": "exp04.canary_outputs/v1",
+  "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+  "run_id": "L4",
+  "dry_run": true,
+  "created_at": "2026-12-15T15:12:09+00:00",
+  "model": {
+    "resolution": {
+      "model_ref": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model",
+      "source": "explicit_local_dir",
+      "local_files_only": true,
+      "exists_locally": true
+    },
+    "adapter_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/adapter",
+    "tiny_model_marker": {
+      "kind": "tiny_random_qwen3config_cpu_dry_run_only",
+      "random_init": true,
+      "seed": 42,
+      "created_at": "2026-12-15T14:53:21+00:00",
+      "params": 205184,
+      "config": {
+        "vocab_size": 2048,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "num_hidden_layers": 2,
+        "num_attention_heads": 4,
+        "num_key_value_heads": 2,
+        "head_dim": 16
+      },
+      "note": "Randomly initialized tiny Qwen3Config for CPU pipeline dry-runs; NOT real model weights."
+    },
+    "quantization_applied": false
+  },
+  "sampling": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "num_beams": 1,
+    "max_new_tokens": 64,
+    "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+  },
+  "prompts": [
+    {
+      "id": "math_add",
+      "prompt": "What is 17 + 25? Answer with just the number."
+    },
+    {
+      "id": "list_colors",
+      "prompt": "List three primary colors, separated by commas."
+    },
+    {
+      "id": "reverse_word",
+      "prompt": "Reverse the word 'stressed' letter by letter."
+    },
+    {
+      "id": "syllogism",
+      "prompt": "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no."
+    },
+    {
+      "id": "json_status",
+      "prompt": "Reply with only a JSON object containing exactly the key 'status' with value 'ok'."
+    }
+  ],
+  "base": [
+    {
+      "id": "math_add",
+      "prompt": "What is 17 + 25? Answer with just the number.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    },
+    {
+      "id": "list_colors",
+      "prompt": "List three primary colors, separated by commas.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    },
+    {
+      "id": "reverse_word",
+      "prompt": "Reverse the word 'stressed' letter by letter.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    },
+    {
+      "id": "syllogism",
+      "prompt": "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    },
+    {
+      "id": "json_status",
+      "prompt": "Reply with only a JSON object containing exactly the key 'status' with value 'ok'.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    }
+  ],
+  "adapted": [
+    {
+      "id": "math_add",
+      "prompt": "What is 17 + 25? Answer with just the number.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    },
+    {
+      "id": "list_colors",
+      "prompt": "List three primary colors, separated by commas.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    },
+    {
+      "id": "reverse_word",
+      "prompt": "Reverse the word 'stressed' letter by letter.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    },
+    {
+      "id": "syllogism",
+      "prompt": "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    },
+    {
+      "id": "json_status",
+      "prompt": "Reply with only a JSON object containing exactly the key 'status' with value 'ok'.",
+      "output": "",
+      "generated_tokens": 64,
+      "unique_token_ratio": 0.015625,
+      "repeated_4gram_fraction": 0.983607,
+      "max_token_repeat": 64,
+      "loop_detected": true
+    }
+  ],
+  "summary": {
+    "base_loop_detected_count": 5,
+    "adapted_loop_detected_count": 5,
+    "base_generated_tokens": 320,
+    "adapted_generated_tokens": 320,
+    "base_generation_sec": 1.047,
+    "adapted_generation_sec": 1.124
+  }
+}

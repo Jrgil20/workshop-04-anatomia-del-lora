@@ -1,0 +1,790 @@
+{
+  "schema_version": "exp04.dry_run_report/v1",
+  "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+  "dry_run": true,
+  "dry_run_note": "CPU cold-staging pipeline validation with a tiny randomly initialized Qwen3Config model (237,952 params) on 64 train / 12 val subset for 2 optimizer steps. Validation accuracy/F1 and hypothesis outcomes are NOT real Qwen3-4B results. The data audit (2500/300 splits, gates, masking) is real for the locked staged dataset.",
+  "created_at": "2026-12-15T15:12:36+00:00",
+  "python_executable": "/tmp/opencode/staging-venv/bin/python",
+  "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora",
+  "all_commands_exit_zero": true,
+  "num_workload_steps": 13,
+  "steps": [
+    {
+      "description": "Real data permission/hygiene audit on locked data/train.jsonl + data/val.jsonl",
+      "command": "/tmp/opencode/staging-venv/bin/python src/01_prepare_and_audit_data.py --config configs/exp04_common.yaml --tokenizer .cache/qwen3-tokenizer",
+      "exit_code": 0,
+      "duration_sec": 10.766,
+      "stdout_tail": "{\n  \"audit_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/reports/data_audit.json\",\n  \"train_count\": 2500,\n  \"val_count\": 300,\n  \"train_sha256\": \"6c4968e867c719f9e3eb08794e4b8dd3773fc8a504db5cc596b39e9726a79990\",\n  \"val_sha256\": \"9abc0602beecdc16fce61c21b0fe8fe9bd843260bfe50e6af81543f59e44431a\",\n  \"dedup_pass\": true,\n  \"max_val_train_jaccard\": 0.55,\n  \"gate1_top3_prefix_pct\": 4.4643,\n  \"gate2_multi_turn_pct\": 40.0,\n  \"gate2_varied_length_pct\": 45.5357,\n  \"loss_masking_verified\": true,\n  \"overall_pass\": true,\n  \"errors\": []\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "train_count": 2500,
+        "val_count": 300,
+        "train_sha256": "6c4968e867c719f9e3eb08794e4b8dd3773fc8a504db5cc596b39e9726a79990",
+        "val_sha256": "9abc0602beecdc16fce61c21b0fe8fe9bd843260bfe50e6af81543f59e44431a",
+        "train_val_intersection_count": 0,
+        "exact_normalized_text_overlap": 0,
+        "exact_gold_overlap": 0,
+        "near_duplicate_val_vs_train_pairs": 0,
+        "max_val_train_jaccard": 0.55,
+        "gate1_top3_prefix_pct": 4.4643,
+        "gate2_multi_turn_pct": 40.0,
+        "gate2_varied_length_turns_pct": 45.5357,
+        "over_max_seq_length_count": 0,
+        "loss_masking_verified": true,
+        "checks_overall_pass": true
+      }
+    },
+    {
+      "description": "CPU-safe preflight with tiny random Qwen3Config (no CUDA, no 4B weights)",
+      "command": "/tmp/opencode/staging-venv/bin/python src/00_preflight_env.py --config configs/exp04_common.yaml --cpu-safe --tiny-model-dir results/dry_run/tiny_model",
+      "exit_code": 0,
+      "duration_sec": 7.645,
+      "stdout_tail": "{\n  \"status\": \"cpu_safe_dry_run_pass\",\n  \"output\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/preflight.json\",\n  \"live_mem_available_gb\": 9.655,\n  \"ram_gate_pass\": false,\n  \"cuda_available\": false,\n  \"cuda_unavailable_expected\": true,\n  \"tiny_model_forward_ok\": true,\n  \"tiny_model_dir\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model\",\n  \"bitsandbytes_available\": false\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "status": "cpu_safe_dry_run_pass",
+        "live_mem_available_gb": 9.655,
+        "ram_gate_pass": false,
+        "cuda_available": false,
+        "cuda_unavailable_expected": true,
+        "tiny_model_forward_ok": true,
+        "tiny_model_params": 205184,
+        "bitsandbytes_available": false
+      }
+    },
+    {
+      "description": "Unit tests (loss masking, metric parser, invariants, canary, NF4 merge guard)",
+      "command": "/tmp/opencode/staging-venv/bin/python -m unittest src/test_exp04_common.py -v",
+      "exit_code": 0,
+      "duration_sec": 7.728,
+      "stdout_tail": "",
+      "stderr_tail": "test_all_run_configs_pass_invariants (src.test_exp04_common.TestInvariantsAndCanary.test_all_run_configs_pass_invariants) ... ok\ntest_bad_alpha_ratio_rejected (src.test_exp04_common.TestInvariantsAndCanary.test_bad_alpha_ratio_rejected) ... ok\ntest_canary_repetition_detector (src.test_exp04_common.TestInvariantsAndCanary.test_canary_repetition_detector) ... ok\ntest_nf4_merge_safety_refuses_quantized_module (src.test_exp04_common.TestInvariantsAndCanary.test_nf4_merge_safety_refuses_quantized_module) ... ok\ntest_exact_match_ignores_key_order_and_whitespace (src.test_exp04_common.TestJsonMetricParser.test_exact_match_ignores_key_order_and_whitespace) ... ok\ntest_invalid_and_empty (src.test_exp04_common.TestJsonMetricParser.test_invalid_and_empty) ... ok\ntest_partial_fields_f1_and_error_types (src.test_exp04_common.TestJsonMetricParser.test_partial_fields_f1_and_error_types) ... ok\ntest_qwen_chatml_template_and_masking (src.test_exp04_common.TestLossMasking.test_qwen_chatml_template_and_masking) ... ok\ntest_tiny_tokenizer_masking (src.test_exp04_common.TestLossMasking.test_tiny_tokenizer_masking) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 6.648s\n\nOK\n",
+      "observed": {
+        "tests_ok": true,
+        "ran_line": "Ran 9 tests in 6.648s"
+      }
+    },
+    {
+      "description": "Tiny CPU 2-step LoRA dry-run training L1",
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_train_lora.py --common configs/exp04_common.yaml --run configs/runs/L1.yaml --dry-run --model-path results/dry_run/tiny_model --output-dir results/dry_run/outputs/L1 --max-steps 2 --max-train-samples 64 --max-val-samples 12",
+      "exit_code": 0,
+      "duration_sec": 10.16,
+      "stdout_tail": "{'loss': 7.6441, 'grad_norm': 0.1558515429496765, 'learning_rate': 0.0, 'epoch': 0.25}\n{'loss': 7.6308, 'grad_norm': 0.16559246182441711, 'learning_rate': 0.0002, 'epoch': 0.5}\n{'train_runtime': 0.6073, 'train_samples_per_second': 52.691, 'train_steps_per_second': 3.293, 'train_loss': 7.6374595165252686, 'epoch': 0.5}\n{\n  \"run_id\": \"L1\",\n  \"dry_run\": true,\n  \"train_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L1/train_metrics.json\",\n  \"adapter_dir\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L1/adapter\",\n  \"optimizer_used\": \"adamw_torch\",\n  \"quantization_applied\": false,\n  \"trainable_params_count\": 3584,\n  \"trainable_params_pct\": 1.716738,\n  \"adapter_size_mb\": 0.021017,\n  \"global_step\": 2,\n  \"final_eval_loss\": 7.638376712799072,\n  \"min_eval_loss\": 7.638376712799072,\n  \"train_loss_points\": 2,\n  \"eval_loss_points\": 1,\n  \"peak_unified_rss_gb\": 0.659958,\n  \"labels_neg100_assertion_passed\": true\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\nThe tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.\n\n  0%|          | 0/2 [00:00<?, ?it/s]\n 50%|█████     | 1/2 [00:00<00:00,  2.87it/s]\n                                             \n\n 50%|█████     | 1/2 [00:00<00:00,  2.87it/s]\n100%|██████████| 2/2 [00:00<00:00,  3.39it/s]\n                                             \n\n100%|██████████| 2/2 [00:00<00:00,  3.39it/s]\n                                             \n\n100%|██████████| 2/2 [00:00<00:00,  3.39it/s]\n100%|██████████| 2/2 [00:00<00:00,  3.29it/s]\n\n  0%|          | 0/3 [00:00<?, ?it/s]\n100%|██████████| 3/3 [00:00<00:00, 61.71it/s]\n",
+      "observed": {
+        "trainable_params_count": 3584,
+        "total_params_count": 208768,
+        "trainable_params_pct": 1.716738,
+        "adapter_size_mb": 0.021017,
+        "global_step": 2,
+        "final_eval_loss": 7.638376712799072,
+        "min_eval_loss": 7.638376712799072,
+        "optimizer_requested": "adamw_torch",
+        "optimizer_used": "adamw_torch",
+        "optimizer_fallback_reason": null,
+        "quantization_requested": false,
+        "quantization_applied": false,
+        "quantization_skipped_reason": null,
+        "labels_neg100_assertion_passed": true,
+        "loss_masking_verified": true,
+        "peak_unified_rss_gb": 0.659958,
+        "peak_cuda_allocated_gb": 0.0,
+        "alpha_over_r": 2.0,
+        "target_modules_matched": [
+          "q_proj",
+          "v_proj"
+        ]
+      }
+    },
+    {
+      "description": "Tiny CPU deterministic eval + 5-prompt canary L1",
+      "command": "/tmp/opencode/staging-venv/bin/python src/03_eval_and_canary.py --common configs/exp04_common.yaml --run_id L1 --dry-run --model-path results/dry_run/tiny_model --adapter-dir results/dry_run/outputs/L1/adapter --output-dir results/dry_run/outputs/L1 --limit 12",
+      "exit_code": 0,
+      "duration_sec": 14.504,
+      "stdout_tail": "{\n  \"run_id\": \"L1\",\n  \"dry_run\": true,\n  \"eval_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L1/eval_metrics.json\",\n  \"failures_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L1/failures_10.jsonl\",\n  \"failures_saved\": 10,\n  \"canary_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L1/canary_outputs.json\",\n  \"evaluated_count\": 12,\n  \"val_exact_match_pct\": 0.0,\n  \"val_field_f1_pct\": 0.0,\n  \"json_syntax_accuracy_pct\": 0.0,\n  \"total_failures\": 12,\n  \"peak_unified_rss_gb\": 0.514141\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\n",
+      "observed": {
+        "evaluated_count": 12,
+        "val_exact_match_pct": 0.0,
+        "val_field_f1_pct": 0.0,
+        "json_syntax_accuracy_pct": 0.0,
+        "total_failures": 12,
+        "failures_10_line_count": 10,
+        "failures_10_error_types": {
+          "empty_output": 10
+        },
+        "canary_prompt_count": 5,
+        "canary_base_count": 5,
+        "canary_adapted_count": 5,
+        "canary_sampling": {
+          "do_sample": false,
+          "temperature": 0.0,
+          "top_p": null,
+          "top_k": null,
+          "num_beams": 1,
+          "max_new_tokens": 64,
+          "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+        },
+        "canary_summary": {
+          "base_loop_detected_count": 5,
+          "adapted_loop_detected_count": 5,
+          "base_generated_tokens": 320,
+          "adapted_generated_tokens": 320,
+          "base_generation_sec": 0.7559,
+          "adapted_generation_sec": 0.7653
+        },
+        "peak_unified_rss_gb": 0.514141,
+        "dry_run": true
+      }
+    },
+    {
+      "description": "Tiny CPU 2-step LoRA dry-run training L2",
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_train_lora.py --common configs/exp04_common.yaml --run configs/runs/L2.yaml --dry-run --model-path results/dry_run/tiny_model --output-dir results/dry_run/outputs/L2 --max-steps 2 --max-train-samples 64 --max-val-samples 12",
+      "exit_code": 0,
+      "duration_sec": 9.74,
+      "stdout_tail": "{'loss': 7.6441, 'grad_norm': 0.3264656364917755, 'learning_rate': 0.0, 'epoch': 0.25}\n{'loss': 7.6308, 'grad_norm': 0.3314284384250641, 'learning_rate': 0.0002, 'epoch': 0.5}\n{'train_runtime': 0.9989, 'train_samples_per_second': 32.035, 'train_steps_per_second': 2.002, 'train_loss': 7.6374595165252686, 'epoch': 0.5}\n{\n  \"run_id\": \"L2\",\n  \"dry_run\": true,\n  \"train_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L2/train_metrics.json\",\n  \"adapter_dir\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L2/adapter\",\n  \"optimizer_used\": \"adamw_torch\",\n  \"quantization_applied\": false,\n  \"trainable_params_count\": 32768,\n  \"trainable_params_pct\": 13.770845,\n  \"adapter_size_mb\": 0.134815,\n  \"global_step\": 2,\n  \"final_eval_loss\": 7.636733531951904,\n  \"min_eval_loss\": 7.636733531951904,\n  \"train_loss_points\": 2,\n  \"eval_loss_points\": 1,\n  \"peak_unified_rss_gb\": 0.672394,\n  \"labels_neg100_assertion_passed\": true\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\nThe tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.\n\n  0%|          | 0/2 [00:00<?, ?it/s]\n 50%|█████     | 1/2 [00:00<00:00,  1.86it/s]\n                                             \n\n 50%|█████     | 1/2 [00:00<00:00,  1.86it/s]\n100%|██████████| 2/2 [00:00<00:00,  2.03it/s]\n                                             \n\n100%|██████████| 2/2 [00:00<00:00,  2.03it/s]\n                                             \n\n100%|██████████| 2/2 [00:00<00:00,  2.03it/s]\n100%|██████████| 2/2 [00:00<00:00,  2.00it/s]\n\n  0%|          | 0/3 [00:00<?, ?it/s]\n100%|██████████| 3/3 [00:00<00:00, 45.51it/s]\n",
+      "observed": {
+        "trainable_params_count": 32768,
+        "total_params_count": 237952,
+        "trainable_params_pct": 13.770845,
+        "adapter_size_mb": 0.134815,
+        "global_step": 2,
+        "final_eval_loss": 7.636733531951904,
+        "min_eval_loss": 7.636733531951904,
+        "optimizer_requested": "adamw_torch",
+        "optimizer_used": "adamw_torch",
+        "optimizer_fallback_reason": null,
+        "quantization_requested": false,
+        "quantization_applied": false,
+        "quantization_skipped_reason": null,
+        "labels_neg100_assertion_passed": true,
+        "loss_masking_verified": true,
+        "peak_unified_rss_gb": 0.672394,
+        "peak_cuda_allocated_gb": 0.0,
+        "alpha_over_r": 2.0,
+        "target_modules_matched": [
+          "down_proj",
+          "gate_proj",
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "up_proj",
+          "v_proj"
+        ]
+      }
+    },
+    {
+      "description": "Tiny CPU deterministic eval + 5-prompt canary L2",
+      "command": "/tmp/opencode/staging-venv/bin/python src/03_eval_and_canary.py --common configs/exp04_common.yaml --run_id L2 --dry-run --model-path results/dry_run/tiny_model --adapter-dir results/dry_run/outputs/L2/adapter --output-dir results/dry_run/outputs/L2 --limit 12",
+      "exit_code": 0,
+      "duration_sec": 16.39,
+      "stdout_tail": "{\n  \"run_id\": \"L2\",\n  \"dry_run\": true,\n  \"eval_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L2/eval_metrics.json\",\n  \"failures_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L2/failures_10.jsonl\",\n  \"failures_saved\": 10,\n  \"canary_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L2/canary_outputs.json\",\n  \"evaluated_count\": 12,\n  \"val_exact_match_pct\": 0.0,\n  \"val_field_f1_pct\": 0.0,\n  \"json_syntax_accuracy_pct\": 0.0,\n  \"total_failures\": 12,\n  \"peak_unified_rss_gb\": 0.513828\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\n",
+      "observed": {
+        "evaluated_count": 12,
+        "val_exact_match_pct": 0.0,
+        "val_field_f1_pct": 0.0,
+        "json_syntax_accuracy_pct": 0.0,
+        "total_failures": 12,
+        "failures_10_line_count": 10,
+        "failures_10_error_types": {
+          "empty_output": 10
+        },
+        "canary_prompt_count": 5,
+        "canary_base_count": 5,
+        "canary_adapted_count": 5,
+        "canary_sampling": {
+          "do_sample": false,
+          "temperature": 0.0,
+          "top_p": null,
+          "top_k": null,
+          "num_beams": 1,
+          "max_new_tokens": 64,
+          "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+        },
+        "canary_summary": {
+          "base_loop_detected_count": 5,
+          "adapted_loop_detected_count": 5,
+          "base_generated_tokens": 320,
+          "adapted_generated_tokens": 320,
+          "base_generation_sec": 0.8597,
+          "adapted_generation_sec": 0.9547
+        },
+        "peak_unified_rss_gb": 0.513828,
+        "dry_run": true
+      }
+    },
+    {
+      "description": "Tiny CPU 2-step LoRA dry-run training L3",
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_train_lora.py --common configs/exp04_common.yaml --run configs/runs/L3.yaml --dry-run --model-path results/dry_run/tiny_model --output-dir results/dry_run/outputs/L3 --max-steps 2 --max-train-samples 64 --max-val-samples 12",
+      "exit_code": 0,
+      "duration_sec": 10.566,
+      "stdout_tail": "{'loss': 7.6441, 'grad_norm': 0.5742497444152832, 'learning_rate': 0.0, 'epoch': 0.25}\n{'loss': 7.6308, 'grad_norm': 0.589299201965332, 'learning_rate': 0.0002, 'epoch': 0.5}\n{'train_runtime': 0.9577, 'train_samples_per_second': 33.412, 'train_steps_per_second': 2.088, 'train_loss': 7.6374595165252686, 'epoch': 0.5}\n{\n  \"run_id\": \"L3\",\n  \"dry_run\": true,\n  \"train_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L3/train_metrics.json\",\n  \"adapter_dir\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L3/adapter\",\n  \"optimizer_used\": \"adamw_torch\",\n  \"quantization_applied\": false,\n  \"trainable_params_count\": 131072,\n  \"trainable_params_pct\": 38.979825,\n  \"adapter_size_mb\": 0.509847,\n  \"global_step\": 2,\n  \"final_eval_loss\": 7.6317596435546875,\n  \"min_eval_loss\": 7.6317596435546875,\n  \"train_loss_points\": 2,\n  \"eval_loss_points\": 1,\n  \"peak_unified_rss_gb\": 0.672516,\n  \"labels_neg100_assertion_passed\": true\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\nThe tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.\n\n  0%|          | 0/2 [00:00<?, ?it/s]\n 50%|█████     | 1/2 [00:00<00:00,  2.05it/s]\n                                             \n\n 50%|█████     | 1/2 [00:00<00:00,  2.05it/s]\n100%|██████████| 2/2 [00:00<00:00,  2.10it/s]\n                                             \n\n100%|██████████| 2/2 [00:00<00:00,  2.10it/s]\n                                             \n\n100%|██████████| 2/2 [00:00<00:00,  2.10it/s]\n100%|██████████| 2/2 [00:00<00:00,  2.09it/s]\n\n  0%|          | 0/3 [00:00<?, ?it/s]\n100%|██████████| 3/3 [00:00<00:00, 43.54it/s]\n",
+      "observed": {
+        "trainable_params_count": 131072,
+        "total_params_count": 336256,
+        "trainable_params_pct": 38.979825,
+        "adapter_size_mb": 0.509847,
+        "global_step": 2,
+        "final_eval_loss": 7.6317596435546875,
+        "min_eval_loss": 7.6317596435546875,
+        "optimizer_requested": "adamw_torch",
+        "optimizer_used": "adamw_torch",
+        "optimizer_fallback_reason": null,
+        "quantization_requested": false,
+        "quantization_applied": false,
+        "quantization_skipped_reason": null,
+        "labels_neg100_assertion_passed": true,
+        "loss_masking_verified": true,
+        "peak_unified_rss_gb": 0.672516,
+        "peak_cuda_allocated_gb": 0.0,
+        "alpha_over_r": 2.0,
+        "target_modules_matched": [
+          "down_proj",
+          "gate_proj",
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "up_proj",
+          "v_proj"
+        ]
+      }
+    },
+    {
+      "description": "Tiny CPU deterministic eval + 5-prompt canary L3",
+      "command": "/tmp/opencode/staging-venv/bin/python src/03_eval_and_canary.py --common configs/exp04_common.yaml --run_id L3 --dry-run --model-path results/dry_run/tiny_model --adapter-dir results/dry_run/outputs/L3/adapter --output-dir results/dry_run/outputs/L3 --limit 12",
+      "exit_code": 0,
+      "duration_sec": 18.441,
+      "stdout_tail": "{\n  \"run_id\": \"L3\",\n  \"dry_run\": true,\n  \"eval_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L3/eval_metrics.json\",\n  \"failures_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L3/failures_10.jsonl\",\n  \"failures_saved\": 10,\n  \"canary_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L3/canary_outputs.json\",\n  \"evaluated_count\": 12,\n  \"val_exact_match_pct\": 0.0,\n  \"val_field_f1_pct\": 0.0,\n  \"json_syntax_accuracy_pct\": 0.0,\n  \"total_failures\": 12,\n  \"peak_unified_rss_gb\": 0.5154\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\n",
+      "observed": {
+        "evaluated_count": 12,
+        "val_exact_match_pct": 0.0,
+        "val_field_f1_pct": 0.0,
+        "json_syntax_accuracy_pct": 0.0,
+        "total_failures": 12,
+        "failures_10_line_count": 10,
+        "failures_10_error_types": {
+          "empty_output": 10
+        },
+        "canary_prompt_count": 5,
+        "canary_base_count": 5,
+        "canary_adapted_count": 5,
+        "canary_sampling": {
+          "do_sample": false,
+          "temperature": 0.0,
+          "top_p": null,
+          "top_k": null,
+          "num_beams": 1,
+          "max_new_tokens": 64,
+          "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+        },
+        "canary_summary": {
+          "base_loop_detected_count": 5,
+          "adapted_loop_detected_count": 5,
+          "base_generated_tokens": 320,
+          "adapted_generated_tokens": 320,
+          "base_generation_sec": 0.8966,
+          "adapted_generation_sec": 1.5692
+        },
+        "peak_unified_rss_gb": 0.5154,
+        "dry_run": true
+      }
+    },
+    {
+      "description": "Tiny CPU 2-step LoRA dry-run training L4",
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_train_lora.py --common configs/exp04_common.yaml --run configs/runs/L4.yaml --dry-run --model-path results/dry_run/tiny_model --output-dir results/dry_run/outputs/L4 --max-steps 2 --max-train-samples 64 --max-val-samples 12",
+      "exit_code": 0,
+      "duration_sec": 11.479,
+      "stdout_tail": "{'loss': 7.6441, 'grad_norm': 0.3264656364917755, 'learning_rate': 0.0, 'epoch': 0.25}\n{'loss': 7.6308, 'grad_norm': 0.3314284384250641, 'learning_rate': 0.0002, 'epoch': 0.5}\n{'train_runtime': 1.0171, 'train_samples_per_second': 31.461, 'train_steps_per_second': 1.966, 'train_loss': 7.6374595165252686, 'epoch': 0.5}\n{\n  \"run_id\": \"L4\",\n  \"dry_run\": true,\n  \"train_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/train_metrics.json\",\n  \"adapter_dir\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/adapter\",\n  \"optimizer_used\": \"adamw_torch\",\n  \"quantization_applied\": false,\n  \"trainable_params_count\": 32768,\n  \"trainable_params_pct\": 13.770845,\n  \"adapter_size_mb\": 0.134815,\n  \"global_step\": 2,\n  \"final_eval_loss\": 7.636733531951904,\n  \"min_eval_loss\": 7.636733531951904,\n  \"train_loss_points\": 2,\n  \"eval_loss_points\": 1,\n  \"peak_unified_rss_gb\": 0.666355,\n  \"labels_neg100_assertion_passed\": true\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\nThe tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.\n\n  0%|          | 0/2 [00:00<?, ?it/s]\n 50%|█████     | 1/2 [00:00<00:00,  1.63it/s]\n                                             \n\n 50%|█████     | 1/2 [00:00<00:00,  1.63it/s]\n100%|██████████| 2/2 [00:01<00:00,  2.05it/s]\n                                             \n\n100%|██████████| 2/2 [00:01<00:00,  2.05it/s]\n                                             \n\n100%|██████████| 2/2 [00:01<00:00,  2.05it/s]\n100%|██████████| 2/2 [00:01<00:00,  1.97it/s]\n\n  0%|          | 0/3 [00:00<?, ?it/s]\n100%|██████████| 3/3 [00:00<00:00, 49.98it/s]\n",
+      "observed": {
+        "trainable_params_count": 32768,
+        "total_params_count": 237952,
+        "trainable_params_pct": 13.770845,
+        "adapter_size_mb": 0.134815,
+        "global_step": 2,
+        "final_eval_loss": 7.636733531951904,
+        "min_eval_loss": 7.636733531951904,
+        "optimizer_requested": "paged_adamw_8bit",
+        "optimizer_used": "adamw_torch",
+        "optimizer_fallback_reason": "paged_adamw_8bit requires CUDA + bitsandbytes; dry_run=True, cuda=False, bitsandbytes=False",
+        "quantization_requested": true,
+        "quantization_applied": false,
+        "quantization_skipped_reason": "cpu_dry_run: tiny model loaded in float32; NF4 bitsandbytes unavailable/skipped",
+        "labels_neg100_assertion_passed": true,
+        "loss_masking_verified": true,
+        "peak_unified_rss_gb": 0.666355,
+        "peak_cuda_allocated_gb": 0.0,
+        "alpha_over_r": 2.0,
+        "target_modules_matched": [
+          "down_proj",
+          "gate_proj",
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "up_proj",
+          "v_proj"
+        ]
+      }
+    },
+    {
+      "description": "Tiny CPU deterministic eval + 5-prompt canary L4",
+      "command": "/tmp/opencode/staging-venv/bin/python src/03_eval_and_canary.py --common configs/exp04_common.yaml --run_id L4 --dry-run --model-path results/dry_run/tiny_model --adapter-dir results/dry_run/outputs/L4/adapter --output-dir results/dry_run/outputs/L4 --limit 12",
+      "exit_code": 0,
+      "duration_sec": 17.25,
+      "stdout_tail": "{\n  \"run_id\": \"L4\",\n  \"dry_run\": true,\n  \"eval_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/eval_metrics.json\",\n  \"failures_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/failures_10.jsonl\",\n  \"failures_saved\": 10,\n  \"canary_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/canary_outputs.json\",\n  \"evaluated_count\": 12,\n  \"val_exact_match_pct\": 0.0,\n  \"val_field_f1_pct\": 0.0,\n  \"json_syntax_accuracy_pct\": 0.0,\n  \"total_failures\": 12,\n  \"peak_unified_rss_gb\": 0.513256\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\n",
+      "observed": {
+        "evaluated_count": 12,
+        "val_exact_match_pct": 0.0,
+        "val_field_f1_pct": 0.0,
+        "json_syntax_accuracy_pct": 0.0,
+        "total_failures": 12,
+        "failures_10_line_count": 10,
+        "failures_10_error_types": {
+          "empty_output": 10
+        },
+        "canary_prompt_count": 5,
+        "canary_base_count": 5,
+        "canary_adapted_count": 5,
+        "canary_sampling": {
+          "do_sample": false,
+          "temperature": 0.0,
+          "top_p": null,
+          "top_k": null,
+          "num_beams": 1,
+          "max_new_tokens": 64,
+          "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+        },
+        "canary_summary": {
+          "base_loop_detected_count": 5,
+          "adapted_loop_detected_count": 5,
+          "base_generated_tokens": 320,
+          "adapted_generated_tokens": 320,
+          "base_generation_sec": 1.047,
+          "adapted_generation_sec": 1.124
+        },
+        "peak_unified_rss_gb": 0.513256,
+        "dry_run": true
+      }
+    },
+    {
+      "description": "Tiny CPU L5 merge logic test (PeftModel dynamic vs merge_and_unload)",
+      "command": "/tmp/opencode/staging-venv/bin/python src/04_merge_benchmark.py --common configs/exp04_common.yaml --dry-run --model-path results/dry_run/tiny_model --adapter_dir results/dry_run/outputs/L2/adapter --output_dir results/dry_run/outputs/L5 --limit 4 --max-new-tokens 8 --logit-samples 2",
+      "exit_code": 0,
+      "duration_sec": 8.59,
+      "stdout_tail": "{\n  \"merge_metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L5/merge_metrics.json\",\n  \"dry_run\": true,\n  \"evaluated_count\": 4,\n  \"max_logit_diff_linf\": 2.086162567138672e-07,\n  \"identical_tokens_pct\": 100.0,\n  \"ms_per_tok_dynamic\": 3.658564,\n  \"ms_per_tok_merged\": 2.5468,\n  \"tok_per_s_dynamic\": 273.3313,\n  \"tok_per_s_merged\": 392.6497,\n  \"h5_pass\": true,\n  \"nf4_safety_passed\": true,\n  \"merged_saved\": false\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n`torch_dtype` is deprecated! Use `dtype` instead!\n",
+      "observed": {
+        "dry_run": true,
+        "base_precision": "float32_cpu_dry_run",
+        "evaluated_count": 4,
+        "max_logit_diff_linf": 2.086162567138672e-07,
+        "identical_tokens_pct": 100.0,
+        "ms_per_tok_dynamic": 3.658564,
+        "ms_per_tok_merged": 2.5468,
+        "tok_per_s_dynamic": 273.3313,
+        "tok_per_s_merged": 392.6497,
+        "h5_pass": true,
+        "nf4_safety_passed": true,
+        "nf4_policy": "refuse merge on quantized/Nf4 modules; dequantize to BF16 before merge"
+      }
+    },
+    {
+      "description": "Dry-run aggregation -> results/dry_run/reports/{metrics.json,run_metadata.json,summary.md}",
+      "command": "/tmp/opencode/staging-venv/bin/python src/05_aggregate_report.py --workspace . --outputs-dir results/dry_run/outputs --reports-dir results/dry_run/reports --dry-run --data-audit reports/data_audit.json",
+      "exit_code": 0,
+      "duration_sec": 8.376,
+      "stdout_tail": "{\n  \"reports_dir\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/reports\",\n  \"metrics_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/reports/metrics.json\",\n  \"run_metadata_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/reports/run_metadata.json\",\n  \"summary_path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/reports/summary.md\",\n  \"dry_run\": true,\n  \"runs_present\": [\n    \"L1\",\n    \"L2\",\n    \"L3\",\n    \"L4\"\n  ],\n  \"missing_runs\": [],\n  \"l5_present\": true,\n  \"hypotheses\": {\n    \"H1\": true,\n    \"H2\": false,\n    \"H3\": false,\n    \"H4\": false,\n    \"H5\": true,\n    \"H6\": false\n  },\n  \"artifact_checks_ok\": true,\n  \"validation_errors\": []\n}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "dry_run": true,
+        "runs_present": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "l5_present": true,
+        "hypotheses_pass": {
+          "H1": true,
+          "H2": false,
+          "H3": false,
+          "H4": false,
+          "H5": true,
+          "H6": false
+        },
+        "missing_runs": [],
+        "validation_errors": [],
+        "artifact_checks_ok": true
+      }
+    },
+    {
+      "description": "Dry-run aggregation -> root reports/{metrics.json,run_metadata.json,summary.md} (marked dry_run)",
+      "command": "/tmp/opencode/staging-venv/bin/python src/05_aggregate_report.py --workspace . --outputs-dir results/dry_run/outputs --reports-dir reports --dry-run --data-audit reports/data_audit.json --quiet",
+      "exit_code": 0,
+      "duration_sec": 9.223,
+      "stdout_tail": "",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "reports_written": [
+          "reports/metrics.json",
+          "reports/run_metadata.json",
+          "reports/summary.md"
+        ],
+        "data_audit_preserved": true,
+        "dry_run_flag_in_reports": true
+      }
+    }
+  ],
+  "summary": {
+    "data_audit": {
+      "train_count": 2500,
+      "val_count": 300,
+      "train_sha256": "6c4968e867c719f9e3eb08794e4b8dd3773fc8a504db5cc596b39e9726a79990",
+      "val_sha256": "9abc0602beecdc16fce61c21b0fe8fe9bd843260bfe50e6af81543f59e44431a",
+      "train_val_intersection_count": 0,
+      "exact_normalized_text_overlap": 0,
+      "exact_gold_overlap": 0,
+      "near_duplicate_val_vs_train_pairs": 0,
+      "max_val_train_jaccard": 0.55,
+      "gate1_top3_prefix_pct": 4.4643,
+      "gate2_multi_turn_pct": 40.0,
+      "gate2_varied_length_turns_pct": 45.5357,
+      "over_max_seq_length_count": 0,
+      "loss_masking_verified": true,
+      "checks_overall_pass": true
+    },
+    "preflight": {
+      "status": "cpu_safe_dry_run_pass",
+      "live_mem_available_gb": 9.655,
+      "ram_gate_pass": false,
+      "cuda_available": false,
+      "cuda_unavailable_expected": true,
+      "tiny_model_forward_ok": true,
+      "tiny_model_params": 205184,
+      "bitsandbytes_available": false
+    },
+    "unit_tests": {
+      "tests_ok": true,
+      "ran_line": "Ran 9 tests in 6.648s"
+    },
+    "runs": {
+      "L1": {
+        "train": {
+          "trainable_params_count": 3584,
+          "total_params_count": 208768,
+          "trainable_params_pct": 1.716738,
+          "adapter_size_mb": 0.021017,
+          "global_step": 2,
+          "final_eval_loss": 7.638376712799072,
+          "min_eval_loss": 7.638376712799072,
+          "optimizer_requested": "adamw_torch",
+          "optimizer_used": "adamw_torch",
+          "optimizer_fallback_reason": null,
+          "quantization_requested": false,
+          "quantization_applied": false,
+          "quantization_skipped_reason": null,
+          "labels_neg100_assertion_passed": true,
+          "loss_masking_verified": true,
+          "peak_unified_rss_gb": 0.659958,
+          "peak_cuda_allocated_gb": 0.0,
+          "alpha_over_r": 2.0,
+          "target_modules_matched": [
+            "q_proj",
+            "v_proj"
+          ]
+        },
+        "eval": {
+          "evaluated_count": 12,
+          "val_exact_match_pct": 0.0,
+          "val_field_f1_pct": 0.0,
+          "json_syntax_accuracy_pct": 0.0,
+          "total_failures": 12,
+          "failures_10_line_count": 10,
+          "failures_10_error_types": {
+            "empty_output": 10
+          },
+          "canary_prompt_count": 5,
+          "canary_base_count": 5,
+          "canary_adapted_count": 5,
+          "canary_sampling": {
+            "do_sample": false,
+            "temperature": 0.0,
+            "top_p": null,
+            "top_k": null,
+            "num_beams": 1,
+            "max_new_tokens": 64,
+            "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+          },
+          "canary_summary": {
+            "base_loop_detected_count": 5,
+            "adapted_loop_detected_count": 5,
+            "base_generated_tokens": 320,
+            "adapted_generated_tokens": 320,
+            "base_generation_sec": 0.7559,
+            "adapted_generation_sec": 0.7653
+          },
+          "peak_unified_rss_gb": 0.514141,
+          "dry_run": true
+        }
+      },
+      "L2": {
+        "train": {
+          "trainable_params_count": 32768,
+          "total_params_count": 237952,
+          "trainable_params_pct": 13.770845,
+          "adapter_size_mb": 0.134815,
+          "global_step": 2,
+          "final_eval_loss": 7.636733531951904,
+          "min_eval_loss": 7.636733531951904,
+          "optimizer_requested": "adamw_torch",
+          "optimizer_used": "adamw_torch",
+          "optimizer_fallback_reason": null,
+          "quantization_requested": false,
+          "quantization_applied": false,
+          "quantization_skipped_reason": null,
+          "labels_neg100_assertion_passed": true,
+          "loss_masking_verified": true,
+          "peak_unified_rss_gb": 0.672394,
+          "peak_cuda_allocated_gb": 0.0,
+          "alpha_over_r": 2.0,
+          "target_modules_matched": [
+            "down_proj",
+            "gate_proj",
+            "k_proj",
+            "o_proj",
+            "q_proj",
+            "up_proj",
+            "v_proj"
+          ]
+        },
+        "eval": {
+          "evaluated_count": 12,
+          "val_exact_match_pct": 0.0,
+          "val_field_f1_pct": 0.0,
+          "json_syntax_accuracy_pct": 0.0,
+          "total_failures": 12,
+          "failures_10_line_count": 10,
+          "failures_10_error_types": {
+            "empty_output": 10
+          },
+          "canary_prompt_count": 5,
+          "canary_base_count": 5,
+          "canary_adapted_count": 5,
+          "canary_sampling": {
+            "do_sample": false,
+            "temperature": 0.0,
+            "top_p": null,
+            "top_k": null,
+            "num_beams": 1,
+            "max_new_tokens": 64,
+            "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+          },
+          "canary_summary": {
+            "base_loop_detected_count": 5,
+            "adapted_loop_detected_count": 5,
+            "base_generated_tokens": 320,
+            "adapted_generated_tokens": 320,
+            "base_generation_sec": 0.8597,
+            "adapted_generation_sec": 0.9547
+          },
+          "peak_unified_rss_gb": 0.513828,
+          "dry_run": true
+        }
+      },
+      "L3": {
+        "train": {
+          "trainable_params_count": 131072,
+          "total_params_count": 336256,
+          "trainable_params_pct": 38.979825,
+          "adapter_size_mb": 0.509847,
+          "global_step": 2,
+          "final_eval_loss": 7.6317596435546875,
+          "min_eval_loss": 7.6317596435546875,
+          "optimizer_requested": "adamw_torch",
+          "optimizer_used": "adamw_torch",
+          "optimizer_fallback_reason": null,
+          "quantization_requested": false,
+          "quantization_applied": false,
+          "quantization_skipped_reason": null,
+          "labels_neg100_assertion_passed": true,
+          "loss_masking_verified": true,
+          "peak_unified_rss_gb": 0.672516,
+          "peak_cuda_allocated_gb": 0.0,
+          "alpha_over_r": 2.0,
+          "target_modules_matched": [
+            "down_proj",
+            "gate_proj",
+            "k_proj",
+            "o_proj",
+            "q_proj",
+            "up_proj",
+            "v_proj"
+          ]
+        },
+        "eval": {
+          "evaluated_count": 12,
+          "val_exact_match_pct": 0.0,
+          "val_field_f1_pct": 0.0,
+          "json_syntax_accuracy_pct": 0.0,
+          "total_failures": 12,
+          "failures_10_line_count": 10,
+          "failures_10_error_types": {
+            "empty_output": 10
+          },
+          "canary_prompt_count": 5,
+          "canary_base_count": 5,
+          "canary_adapted_count": 5,
+          "canary_sampling": {
+            "do_sample": false,
+            "temperature": 0.0,
+            "top_p": null,
+            "top_k": null,
+            "num_beams": 1,
+            "max_new_tokens": 64,
+            "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+          },
+          "canary_summary": {
+            "base_loop_detected_count": 5,
+            "adapted_loop_detected_count": 5,
+            "base_generated_tokens": 320,
+            "adapted_generated_tokens": 320,
+            "base_generation_sec": 0.8966,
+            "adapted_generation_sec": 1.5692
+          },
+          "peak_unified_rss_gb": 0.5154,
+          "dry_run": true
+        }
+      },
+      "L4": {
+        "train": {
+          "trainable_params_count": 32768,
+          "total_params_count": 237952,
+          "trainable_params_pct": 13.770845,
+          "adapter_size_mb": 0.134815,
+          "global_step": 2,
+          "final_eval_loss": 7.636733531951904,
+          "min_eval_loss": 7.636733531951904,
+          "optimizer_requested": "paged_adamw_8bit",
+          "optimizer_used": "adamw_torch",
+          "optimizer_fallback_reason": "paged_adamw_8bit requires CUDA + bitsandbytes; dry_run=True, cuda=False, bitsandbytes=False",
+          "quantization_requested": true,
+          "quantization_applied": false,
+          "quantization_skipped_reason": "cpu_dry_run: tiny model loaded in float32; NF4 bitsandbytes unavailable/skipped",
+          "labels_neg100_assertion_passed": true,
+          "loss_masking_verified": true,
+          "peak_unified_rss_gb": 0.666355,
+          "peak_cuda_allocated_gb": 0.0,
+          "alpha_over_r": 2.0,
+          "target_modules_matched": [
+            "down_proj",
+            "gate_proj",
+            "k_proj",
+            "o_proj",
+            "q_proj",
+            "up_proj",
+            "v_proj"
+          ]
+        },
+        "eval": {
+          "evaluated_count": 12,
+          "val_exact_match_pct": 0.0,
+          "val_field_f1_pct": 0.0,
+          "json_syntax_accuracy_pct": 0.0,
+          "total_failures": 12,
+          "failures_10_line_count": 10,
+          "failures_10_error_types": {
+            "empty_output": 10
+          },
+          "canary_prompt_count": 5,
+          "canary_base_count": 5,
+          "canary_adapted_count": 5,
+          "canary_sampling": {
+            "do_sample": false,
+            "temperature": 0.0,
+            "top_p": null,
+            "top_k": null,
+            "num_beams": 1,
+            "max_new_tokens": 64,
+            "note": "temperature=0 means greedy decoding (do_sample=False; top_p/top_k disabled)"
+          },
+          "canary_summary": {
+            "base_loop_detected_count": 5,
+            "adapted_loop_detected_count": 5,
+            "base_generated_tokens": 320,
+            "adapted_generated_tokens": 320,
+            "base_generation_sec": 1.047,
+            "adapted_generation_sec": 1.124
+          },
+          "peak_unified_rss_gb": 0.513256,
+          "dry_run": true
+        }
+      }
+    },
+    "l5_merge": {
+      "dry_run": true,
+      "base_precision": "float32_cpu_dry_run",
+      "evaluated_count": 4,
+      "max_logit_diff_linf": 2.086162567138672e-07,
+      "identical_tokens_pct": 100.0,
+      "ms_per_tok_dynamic": 3.658564,
+      "ms_per_tok_merged": 2.5468,
+      "tok_per_s_dynamic": 273.3313,
+      "tok_per_s_merged": 392.6497,
+      "h5_pass": true,
+      "nf4_safety_passed": true,
+      "nf4_policy": "refuse merge on quantized/Nf4 modules; dequantize to BF16 before merge"
+    },
+    "aggregation": {
+      "dry_run": true,
+      "runs_present": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "l5_present": true,
+      "hypotheses_pass": {
+        "H1": true,
+        "H2": false,
+        "H3": false,
+        "H4": false,
+        "H5": true,
+        "H6": false
+      },
+      "missing_runs": [],
+      "validation_errors": [],
+      "artifact_checks_ok": true
+    },
+    "root_reports": {
+      "reports_written": [
+        "reports/metrics.json",
+        "reports/run_metadata.json",
+        "reports/summary.md"
+      ],
+      "data_audit_preserved": true,
+      "dry_run_flag_in_reports": true
+    }
+  },
+  "artifacts": {
+    "data": [
+      "data/train.jsonl",
+      "data/val.jsonl",
+      "data/manifest.json"
+    ],
+    "reports_real_data_audit": "reports/data_audit.json",
+    "reports_dry_run_marked": [
+      "reports/metrics.json",
+      "reports/run_metadata.json",
+      "reports/summary.md"
+    ],
+    "dry_run_root": "results/dry_run/",
+    "dry_run_reports": "results/dry_run/reports/",
+    "dry_run_outputs": "results/dry_run/outputs/L1..L4,L5",
+    "tiny_model_dir": "results/dry_run/tiny_model/ (gitignored; random-init tiny Qwen3Config)"
+  }
+}

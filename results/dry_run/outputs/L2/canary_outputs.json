@@ -3,7 +3,7 @@
   "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
   "run_id": "L2",
   "dry_run": true,
-  "created_at": "2026-12-15T14:56:13+00:00",
+  "created_at": "2026-12-15T15:11:11+00:00",
   "model": {
     "resolution": {
       "model_ref": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model",
@@ -171,7 +171,7 @@
     "adapted_loop_detected_count": 5,
     "base_generated_tokens": 320,
     "adapted_generated_tokens": 320,
-    "base_generation_sec": 0.816,
-    "adapted_generation_sec": 0.954
+    "base_generation_sec": 0.8597,
+    "adapted_generation_sec": 0.9547
   }
 }

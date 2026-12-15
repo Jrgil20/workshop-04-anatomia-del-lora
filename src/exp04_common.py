@@ -1097,6 +1097,36 @@ class MemoryMonitor:
         }
 
 
+def disable_sampling_generation_config(model) -> None:
+    """Force deterministic greedy generation (temperature=0; top_p/top_k disabled)."""
+    candidates = [model]
+    try:
+        if hasattr(model, "get_base_model"):
+            base = model.get_base_model()
+            candidates.append(base)
+            candidates.append(getattr(base, "model", None))
+        else:
+            candidates.append(getattr(model, "base_model", None))
+            candidates.append(getattr(getattr(model, "base_model", None), "model", None))
+    except Exception:
+        pass
+    for obj in candidates:
+        if obj is None:
+            continue
+        gc = getattr(obj, "generation_config", None)
+        if gc is None:
+            continue
+        try:
+            gc.do_sample = False
+            gc.temperature = None
+            gc.top_p = None
+            gc.top_k = None
+            gc.num_beams = 1
+            gc.repetition_penalty = 1.0
+        except Exception:
+            pass
+
+
 def cleanup_cuda() -> None:
     try:
         import gc

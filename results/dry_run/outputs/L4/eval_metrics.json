@@ -1,0 +1,159 @@
+{
+  "schema_version": "exp04.eval_metrics/v1",
+  "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+  "run_id": "L4",
+  "dry_run": true,
+  "created_at": "2026-12-15T15:12:09+00:00",
+  "seed": 42,
+  "git": {
+    "commit": "a5432c291d458f0944f7a4cf9941ef72c78728f1",
+    "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora"
+  },
+  "model": {
+    "resolution": {
+      "model_ref": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model",
+      "source": "explicit_local_dir",
+      "local_files_only": true,
+      "exists_locally": true
+    },
+    "adapter_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/adapter",
+    "tiny_model_marker": {
+      "kind": "tiny_random_qwen3config_cpu_dry_run_only",
+      "random_init": true,
+      "seed": 42,
+      "created_at": "2026-12-15T14:53:21+00:00",
+      "params": 205184,
+      "config": {
+        "vocab_size": 2048,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "num_hidden_layers": 2,
+        "num_attention_heads": 4,
+        "num_key_value_heads": 2,
+        "head_dim": 16
+      },
+      "note": "Randomly initialized tiny Qwen3Config for CPU pipeline dry-runs; NOT real model weights."
+    },
+    "quantization_applied": false,
+    "quantization_skipped_reason": "cpu_dry_run"
+  },
+  "tokenizer": {
+    "name_or_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/tiny_model",
+    "class": "PreTrainedTokenizerFast",
+    "vocab_size": 2048,
+    "pad_token_id": 0,
+    "eos_token_id": 2,
+    "chat_template_sha256": "7049f5a123dc00ff1cc82d0b34741cf0bfebbe4fd6d58f2bf1222ad843593ab7"
+  },
+  "dataset": {
+    "val_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/val.jsonl",
+    "available_val_rows": 300,
+    "evaluated_count": 12,
+    "limit_requested": 12
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "num_beams": 1,
+    "max_new_tokens": 160,
+    "batch_size": 4,
+    "greedy_note": "temperature=0 implemented as deterministic greedy decoding"
+  },
+  "metrics": {
+    "val_metric_name": "exact_match",
+    "val_metric_pct": 0.0,
+    "val_exact_match_pct": 0.0,
+    "val_exact_match_or_f1": 0.0,
+    "val_field_f1_pct": 0.0,
+    "json_syntax_accuracy_pct": 0.0,
+    "exact_match_count": 0,
+    "json_syntax_valid_count": 0,
+    "evaluated_count": 12,
+    "error_type_counts": {
+      "empty_output": 12
+    },
+    "by_task_family": {
+      "api_request_parse": {
+        "count": 2,
+        "exact_match_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "code_classification": {
+        "count": 1,
+        "exact_match_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "config_extraction": {
+        "count": 2,
+        "exact_match_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "error_triage": {
+        "count": 3,
+        "exact_match_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "schema_validation": {
+        "count": 1,
+        "exact_match_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "tool_call": {
+        "count": 3,
+        "exact_match_pct": 0.0,
+        "field_f1_pct": 0.0
+      }
+    }
+  },
+  "failures": {
+    "total_failures": 12,
+    "saved_count": 10,
+    "failures_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/failures_10.jsonl",
+    "failures_10_ids": [
+      "val-000001",
+      "val-000002",
+      "val-000003",
+      "val-000004",
+      "val-000005",
+      "val-000006",
+      "val-000007",
+      "val-000008",
+      "val-000009",
+      "val-000010"
+    ],
+    "error_types_saved": {
+      "empty_output": 10
+    }
+  },
+  "canary": {
+    "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L4/canary_outputs.json",
+    "prompt_count": 5,
+    "summary": {
+      "base_loop_detected_count": 5,
+      "adapted_loop_detected_count": 5,
+      "base_generated_tokens": 320,
+      "adapted_generated_tokens": 320,
+      "base_generation_sec": 1.047,
+      "adapted_generation_sec": 1.124
+    }
+  },
+  "timing": {
+    "eval_wall_sec": 7.2497,
+    "generated_tokens": 1920,
+    "tokens_per_sec": 264.8385,
+    "ms_per_sample": 604.1419
+  },
+  "memory": {
+    "baseline_rss_gb": 0.467815,
+    "peak_process_rss_gb": 0.513256,
+    "peak_cuda_allocated_gb": 0.0,
+    "peak_cuda_reserved_gb": 0.0,
+    "peak_unified_rss_gb": 0.513256,
+    "peak_memory_gb": 0.513256,
+    "unified_formula": "peak_process_rss_gb + peak_cuda_allocated_gb (conservative upper bound)",
+    "samples": 40
+  },
+  "dry_run_note": "Tiny randomly initialized Qwen3Config CPU pipeline test; NOT real model quality results."
+}

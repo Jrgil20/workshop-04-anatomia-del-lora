@@ -3,10 +3,10 @@
   "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
   "run_id": "L2",
   "dry_run": true,
-  "created_at": "2026-12-15T14:56:13+00:00",
+  "created_at": "2026-12-15T15:11:11+00:00",
   "seed": 42,
   "git": {
-    "commit": "847cf6a03542b4618a0055c8b5f7de87d00856aa",
+    "commit": "a5432c291d458f0944f7a4cf9941ef72c78728f1",
     "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora"
   },
   "model": {
@@ -135,25 +135,25 @@
       "adapted_loop_detected_count": 5,
       "base_generated_tokens": 320,
       "adapted_generated_tokens": 320,
-      "base_generation_sec": 0.816,
-      "adapted_generation_sec": 0.954
+      "base_generation_sec": 0.8597,
+      "adapted_generation_sec": 0.9547
     }
   },
   "timing": {
-    "eval_wall_sec": 4.6108,
+    "eval_wall_sec": 6.703,
     "generated_tokens": 1920,
-    "tokens_per_sec": 416.4119,
-    "ms_per_sample": 384.235
+    "tokens_per_sec": 286.4387,
+    "ms_per_sample": 558.5838
   },
   "memory": {
-    "baseline_rss_gb": 0.469692,
-    "peak_process_rss_gb": 0.514721,
+    "baseline_rss_gb": 0.468033,
+    "peak_process_rss_gb": 0.513828,
     "peak_cuda_allocated_gb": 0.0,
     "peak_cuda_reserved_gb": 0.0,
-    "peak_unified_rss_gb": 0.514721,
-    "peak_memory_gb": 0.514721,
+    "peak_unified_rss_gb": 0.513828,
+    "peak_memory_gb": 0.513828,
     "unified_formula": "peak_process_rss_gb + peak_cuda_allocated_gb (conservative upper bound)",
-    "samples": 28
+    "samples": 37
   },
   "dry_run_note": "Tiny randomly initialized Qwen3Config CPU pipeline test; NOT real model quality results."
 }

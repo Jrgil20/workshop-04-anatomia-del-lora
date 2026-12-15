@@ -1,7 +1,7 @@
 {
   "schema_version": "exp04.data_audit/v1",
   "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
-  "generated_at": "2026-12-15T14:52:38+00:00",
+  "generated_at": "2026-12-15T15:10:05+00:00",
   "seed": 42,
   "dry_run": false,
   "provenance": {
@@ -24,7 +24,7 @@
       "log_summary",
       "sql_extraction"
     ],
-    "generated_at": "2026-12-15T14:52:38+00:00",
+    "generated_at": "2026-12-15T15:10:05+00:00",
     "train_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/train.jsonl",
     "val_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/val.jsonl",
     "source_tag": "deterministic_synthetic_exp04_structural_json_v1",
@@ -561,10 +561,7 @@
     ]
   },
   "build_stats": {
-    "skipped_train_dups": 0,
-    "skipped_val_dups": 10,
-    "max_val_train_jaccard": 0.55,
-    "near_dup_threshold": 0.8
+    "locked_existing_splits": true
   },
   "checks": {
     "counts_exact": true,

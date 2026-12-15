@@ -1,0 +1,1066 @@
+{
+  "schema_version": "exp04.metrics/v1",
+  "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+  "generated_at": "2026-12-15T15:12:35+00:00",
+  "timestamp": "2026-12-15T15:12:35+00:00",
+  "dry_run": true,
+  "dry_run_note": "Dry-run over tiny randomly initialized Qwen3Config CPU pipeline outputs; hypotheses H2-H6 are not scientifically meaningful here.",
+  "git": {
+    "commit": "a5432c291d458f0944f7a4cf9941ef72c78728f1",
+    "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora"
+  },
+  "git_commit": "a5432c291d458f0944f7a4cf9941ef72c78728f1",
+  "seed": 42,
+  "hardware_snapshot": {
+    "captured_at": "2026-12-15T15:12:35+00:00",
+    "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "machine": "x86_64",
+    "python_version": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+    "cpu_count": 8,
+    "memory": {
+      "total_ram_gb": 15.226,
+      "used_ram_gb": 5.062,
+      "available_ram_gb": 10.164,
+      "psutil_available_gb": 10.164,
+      "swap_total_gb": 19.225,
+      "swap_free_gb": 19.225,
+      "source": "/proc/meminfo MemAvailable + psutil.virtual_memory"
+    },
+    "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi       5.1Gi       3.1Gi       668Mi       9.0Gi        10Gi\nSwap:           19Gi        24Ki        19Gi",
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "psutil_version": "7.2.2",
+    "transformers_version": "4.57.6",
+    "peft_version": "0.22.0",
+    "datasets_version": "5.0.1",
+    "accelerate_version": "1.16.0",
+    "tokenizers_version": "0.22.2",
+    "safetensors_version": "0.8.0",
+    "sklearn_version": "1.10.0",
+    "numpy_version": "2.5.5",
+    "yaml_version": "6.0.5",
+    "bitsandbytes_version": null,
+    "nvidia_smi": null
+  },
+  "run_metadata_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/reports/run_metadata.json",
+  "data_audit_summary": {
+    "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/reports/data_audit.json",
+    "train_count": 2500,
+    "val_count": 300,
+    "train_sha256": "6c4968e867c719f9e3eb08794e4b8dd3773fc8a504db5cc596b39e9726a79990",
+    "val_sha256": "9abc0602beecdc16fce61c21b0fe8fe9bd843260bfe50e6af81543f59e44431a",
+    "dedup_pass": true,
+    "gate1_top3_prefix_pct": 4.4643,
+    "gate2_multi_turn_pct": 40.0,
+    "gate2_varied_length_turns_pct": 45.5357,
+    "loss_masking_verified": true,
+    "overall_pass": true,
+    "pacing": {
+      "multi_turn_pct": 40.0,
+      "varied_length_turns_pct": 45.5357,
+      "varied_length_tokens_pct": 45.5357,
+      "assistant_token_length_tiers": {
+        "short_lt40": 772,
+        "medium_40_89": 1525,
+        "long_ge90": 503
+      },
+      "threshold_multi_turn_pct": 35.0
+    },
+    "provenance": {
+      "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
+      "source": "deterministic_synthetic_exp04_structural_json_v1",
+      "license": "CC-BY-4.0",
+      "seed": 42,
+      "train_size": 2500,
+      "val_size": 300,
+      "origin": "Original synthetic technical JSON/tool-extraction dataset generated deterministically by exp-04 src/01_prepare_and_audit_data.py; no third-party corpus, no user data.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "EXP-04 Lab IA Local SLM suite (UCAB Applied AI) synthetic generator",
+      "task_families": [
+        "tool_call",
+        "error_triage",
+        "code_classification",
+        "config_extraction",
+        "api_request_parse",
+        "schema_validation",
+        "log_summary",
+        "sql_extraction"
+      ],
+      "generated_at": "2026-12-15T15:10:05+00:00",
+      "train_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/train.jsonl",
+      "val_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/data/val.jsonl",
+      "source_tag": "deterministic_synthetic_exp04_structural_json_v1",
+      "generator_sha256": "72bd14d2403e2b9c2c55b9be72f8e4b55cb70344c35486077853bdeeb923f774",
+      "dataset_module_sha256": "c68134526150b798f2948afb1655b128fb1bb825e14b055e59ba03c5b507c51c"
+    }
+  },
+  "runs": {
+    "L1": {
+      "run_id": "L1",
+      "description": "LoRA mínimo: atención q_proj, v_proj",
+      "dry_run": true,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "r": 8,
+      "lora_alpha": 16,
+      "alpha_over_r": 2.0,
+      "lora_dropout": 0.05,
+      "base_precision": "bf16",
+      "quant_4bit_requested": false,
+      "quantization_applied": false,
+      "optimizer_requested": "adamw_torch",
+      "optimizer_used": "adamw_torch",
+      "optimizer_fallback_reason": null,
+      "trainable_params_count": 3584,
+      "total_params_count": 208768,
+      "trainable_params_pct": 1.716738,
+      "adapter_size_mb": 0.021017,
+      "adapter_bytes": 22038,
+      "peak_cuda_allocated_gb": 0.0,
+      "peak_cuda_reserved_gb": 0.0,
+      "peak_process_rss_gb": 0.659958,
+      "peak_unified_rss_gb": 0.659958,
+      "peak_memory_gb": 0.659958,
+      "avg_epoch_time_sec": 1.5623,
+      "train_runtime_sec": 0.7811,
+      "train_loss_curve": [
+        {
+          "step": 1,
+          "epoch": 0.25,
+          "loss": 7.6441
+        },
+        {
+          "step": 2,
+          "epoch": 0.5,
+          "loss": 7.6308
+        }
+      ],
+      "eval_loss_curve": [
+        {
+          "step": 2,
+          "epoch": 0.5,
+          "eval_loss": 7.638376712799072
+        }
+      ],
+      "eval_steps_configured": 20,
+      "min_eval_loss": 7.638376712799072,
+      "final_eval_loss": 7.638376712799072,
+      "early_stop_triggered": false,
+      "global_step": 2,
+      "val_metric_name": "exact_match",
+      "val_metric_pct": 0.0,
+      "val_exact_match_or_f1": 0.0,
+      "val_exact_match_or_f1_pct": 0.0,
+      "val_exact_match_pct": 0.0,
+      "val_field_f1_pct": 0.0,
+      "json_syntax_accuracy_pct": 0.0,
+      "evaluated_count": 12,
+      "total_failures_eval": 12,
+      "failures_saved_count": 10,
+      "failures_ids": [
+        "val-000001",
+        "val-000002",
+        "val-000003",
+        "val-000004",
+        "val-000005",
+        "val-000006",
+        "val-000007",
+        "val-000008",
+        "val-000009",
+        "val-000010"
+      ],
+      "canary_summary": {
+        "exists": true,
+        "schema_ok": true,
+        "prompt_count": 5,
+        "base_count": 5,
+        "adapted_count": 5,
+        "temperature": 0.0,
+        "do_sample": false,
+        "base_loop_detected_count": 5,
+        "adapted_loop_detected_count": 5
+      },
+      "loss_masking_verified": true,
+      "labels_neg100_assertion_passed": true,
+      "gradient_checkpointing_enabled": true,
+      "config_assertions": {
+        "alpha_over_r": 2.0,
+        "effective_batch_size": 16,
+        "max_seq_length": 1024,
+        "num_train_epochs": 2.0,
+        "learning_rate": 0.0002,
+        "warmup_ratio": 0.05,
+        "lora_dropout": 0.05,
+        "eval_steps": 20,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "r": 8,
+        "lora_alpha": 16
+      },
+      "print_trainable_parameters": "trainable params: 3,584 || all params: 208,768 || trainable%: 1.7167",
+      "target_modules_matched": [
+        "q_proj",
+        "v_proj"
+      ],
+      "lora_module_count": 16,
+      "dry_run_note": "Tiny randomly initialized Qwen3Config CPU pipeline test; NOT real model quality results."
+    },
+    "L2": {
+      "run_id": "L2",
+      "description": "LoRA estándar moderno: todas las lineales",
+      "dry_run": true,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "r": 16,
+      "lora_alpha": 32,
+      "alpha_over_r": 2.0,
+      "lora_dropout": 0.05,
+      "base_precision": "bf16",
+      "quant_4bit_requested": false,
+      "quantization_applied": false,
+      "optimizer_requested": "adamw_torch",
+      "optimizer_used": "adamw_torch",
+      "optimizer_fallback_reason": null,
+      "trainable_params_count": 32768,
+      "total_params_count": 237952,
+      "trainable_params_pct": 13.770845,
+      "adapter_size_mb": 0.134815,
+      "adapter_bytes": 141364,
+      "peak_cuda_allocated_gb": 0.0,
+      "peak_cuda_reserved_gb": 0.0,
+      "peak_process_rss_gb": 0.672394,
+      "peak_unified_rss_gb": 0.672394,
+      "peak_memory_gb": 0.672394,
+      "avg_epoch_time_sec": 2.3447,
+      "train_runtime_sec": 1.1724,
+      "train_loss_curve": [
+        {
+          "step": 1,
+          "epoch": 0.25,
+          "loss": 7.6441
+        },
+        {
+          "step": 2,
+          "epoch": 0.5,
+          "loss": 7.6308
+        }
+      ],
+      "eval_loss_curve": [
+        {
+          "step": 2,
+          "epoch": 0.5,
+          "eval_loss": 7.636733531951904
+        }
+      ],
+      "eval_steps_configured": 20,
+      "min_eval_loss": 7.636733531951904,
+      "final_eval_loss": 7.636733531951904,
+      "early_stop_triggered": false,
+      "global_step": 2,
+      "val_metric_name": "exact_match",
+      "val_metric_pct": 0.0,
+      "val_exact_match_or_f1": 0.0,
+      "val_exact_match_or_f1_pct": 0.0,
+      "val_exact_match_pct": 0.0,
+      "val_field_f1_pct": 0.0,
+      "json_syntax_accuracy_pct": 0.0,
+      "evaluated_count": 12,
+      "total_failures_eval": 12,
+      "failures_saved_count": 10,
+      "failures_ids": [
+        "val-000001",
+        "val-000002",
+        "val-000003",
+        "val-000004",
+        "val-000005",
+        "val-000006",
+        "val-000007",
+        "val-000008",
+        "val-000009",
+        "val-000010"
+      ],
+      "canary_summary": {
+        "exists": true,
+        "schema_ok": true,
+        "prompt_count": 5,
+        "base_count": 5,
+        "adapted_count": 5,
+        "temperature": 0.0,
+        "do_sample": false,
+        "base_loop_detected_count": 5,
+        "adapted_loop_detected_count": 5
+      },
+      "loss_masking_verified": true,
+      "labels_neg100_assertion_passed": true,
+      "gradient_checkpointing_enabled": true,
+      "config_assertions": {
+        "alpha_over_r": 2.0,
+        "effective_batch_size": 16,
+        "max_seq_length": 1024,
+        "num_train_epochs": 2.0,
+        "learning_rate": 0.0002,
+        "warmup_ratio": 0.05,
+        "lora_dropout": 0.05,
+        "eval_steps": 20,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "r": 16,
+        "lora_alpha": 32
+      },
+      "print_trainable_parameters": "trainable params: 32,768 || all params: 237,952 || trainable%: 13.7708",
+      "target_modules_matched": [
+        "down_proj",
+        "gate_proj",
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "up_proj",
+        "v_proj"
+      ],
+      "lora_module_count": 56,
+      "dry_run_note": "Tiny randomly initialized Qwen3Config CPU pipeline test; NOT real model quality results."
+    },
+    "L3": {
+      "run_id": "L3",
+      "description": "LoRA rango alto r=64: todas las lineales",
+      "dry_run": true,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "r": 64,
+      "lora_alpha": 128,
+      "alpha_over_r": 2.0,
+      "lora_dropout": 0.05,
+      "base_precision": "bf16",
+      "quant_4bit_requested": false,
+      "quantization_applied": false,
+      "optimizer_requested": "adamw_torch",
+      "optimizer_used": "adamw_torch",
+      "optimizer_fallback_reason": null,
+      "trainable_params_count": 131072,
+      "total_params_count": 336256,
+      "trainable_params_pct": 38.979825,
+      "adapter_size_mb": 0.509847,
+      "adapter_bytes": 534613,
+      "peak_cuda_allocated_gb": 0.0,
+      "peak_cuda_reserved_gb": 0.0,
+      "peak_process_rss_gb": 0.672516,
+      "peak_unified_rss_gb": 0.672516,
+      "peak_memory_gb": 0.672516,
+      "avg_epoch_time_sec": 2.2824,
+      "train_runtime_sec": 1.1412,
+      "train_loss_curve": [
+        {
+          "step": 1,
+          "epoch": 0.25,
+          "loss": 7.6441
+        },
+        {
+          "step": 2,
+          "epoch": 0.5,
+          "loss": 7.6308
+        }
+      ],
+      "eval_loss_curve": [
+        {
+          "step": 2,
+          "epoch": 0.5,
+          "eval_loss": 7.6317596435546875
+        }
+      ],
+      "eval_steps_configured": 20,
+      "min_eval_loss": 7.6317596435546875,
+      "final_eval_loss": 7.6317596435546875,
+      "early_stop_triggered": false,
+      "global_step": 2,
+      "val_metric_name": "exact_match",
+      "val_metric_pct": 0.0,
+      "val_exact_match_or_f1": 0.0,
+      "val_exact_match_or_f1_pct": 0.0,
+      "val_exact_match_pct": 0.0,
+      "val_field_f1_pct": 0.0,
+      "json_syntax_accuracy_pct": 0.0,
+      "evaluated_count": 12,
+      "total_failures_eval": 12,
+      "failures_saved_count": 10,
+      "failures_ids": [
+        "val-000001",
+        "val-000002",
+        "val-000003",
+        "val-000004",
+        "val-000005",
+        "val-000006",
+        "val-000007",
+        "val-000008",
+        "val-000009",
+        "val-000010"
+      ],
+      "canary_summary": {
+        "exists": true,
+        "schema_ok": true,
+        "prompt_count": 5,
+        "base_count": 5,
+        "adapted_count": 5,
+        "temperature": 0.0,
+        "do_sample": false,
+        "base_loop_detected_count": 5,
+        "adapted_loop_detected_count": 5
+      },
+      "loss_masking_verified": true,
+      "labels_neg100_assertion_passed": true,
+      "gradient_checkpointing_enabled": true,
+      "config_assertions": {
+        "alpha_over_r": 2.0,
+        "effective_batch_size": 16,
+        "max_seq_length": 1024,
+        "num_train_epochs": 2.0,
+        "learning_rate": 0.0002,
+        "warmup_ratio": 0.05,
+        "lora_dropout": 0.05,
+        "eval_steps": 20,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "r": 64,
+        "lora_alpha": 128
+      },
+      "print_trainable_parameters": "trainable params: 131,072 || all params: 336,256 || trainable%: 38.9798",
+      "target_modules_matched": [
+        "down_proj",
+        "gate_proj",
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "up_proj",
+        "v_proj"
+      ],
+      "lora_module_count": 56,
+      "dry_run_note": "Tiny randomly initialized Qwen3Config CPU pipeline test; NOT real model quality results."
+    },
+    "L4": {
+      "run_id": "L4",
+      "description": "QLoRA 4-bit NF4: todas las lineales, r=16 alpha=32",
+      "dry_run": true,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "r": 16,
+      "lora_alpha": 32,
+      "alpha_over_r": 2.0,
+      "lora_dropout": 0.05,
+      "base_precision": "nf4_4bit",
+      "quant_4bit_requested": true,
+      "quantization_applied": false,
+      "optimizer_requested": "paged_adamw_8bit",
+      "optimizer_used": "adamw_torch",
+      "optimizer_fallback_reason": "paged_adamw_8bit requires CUDA + bitsandbytes; dry_run=True, cuda=False, bitsandbytes=False",
+      "trainable_params_count": 32768,
+      "total_params_count": 237952,
+      "trainable_params_pct": 13.770845,
+      "adapter_size_mb": 0.134815,
+      "adapter_bytes": 141364,
+      "peak_cuda_allocated_gb": 0.0,
+      "peak_cuda_reserved_gb": 0.0,
+      "peak_process_rss_gb": 0.666355,
+      "peak_unified_rss_gb": 0.666355,
+      "peak_memory_gb": 0.666355,
+      "avg_epoch_time_sec": 2.5512,
+      "train_runtime_sec": 1.2756,
+      "train_loss_curve": [
+        {
+          "step": 1,
+          "epoch": 0.25,
+          "loss": 7.6441
+        },
+        {
+          "step": 2,
+          "epoch": 0.5,
+          "loss": 7.6308
+        }
+      ],
+      "eval_loss_curve": [
+        {
+          "step": 2,
+          "epoch": 0.5,
+          "eval_loss": 7.636733531951904
+        }
+      ],
+      "eval_steps_configured": 20,
+      "min_eval_loss": 7.636733531951904,
+      "final_eval_loss": 7.636733531951904,
+      "early_stop_triggered": false,
+      "global_step": 2,
+      "val_metric_name": "exact_match",
+      "val_metric_pct": 0.0,
+      "val_exact_match_or_f1": 0.0,
+      "val_exact_match_or_f1_pct": 0.0,
+      "val_exact_match_pct": 0.0,
+      "val_field_f1_pct": 0.0,
+      "json_syntax_accuracy_pct": 0.0,
+      "evaluated_count": 12,
+      "total_failures_eval": 12,
+      "failures_saved_count": 10,
+      "failures_ids": [
+        "val-000001",
+        "val-000002",
+        "val-000003",
+        "val-000004",
+        "val-000005",
+        "val-000006",
+        "val-000007",
+        "val-000008",
+        "val-000009",
+        "val-000010"
+      ],
+      "canary_summary": {
+        "exists": true,
+        "schema_ok": true,
+        "prompt_count": 5,
+        "base_count": 5,
+        "adapted_count": 5,
+        "temperature": 0.0,
+        "do_sample": false,
+        "base_loop_detected_count": 5,
+        "adapted_loop_detected_count": 5
+      },
+      "loss_masking_verified": true,
+      "labels_neg100_assertion_passed": true,
+      "gradient_checkpointing_enabled": true,
+      "config_assertions": {
+        "alpha_over_r": 2.0,
+        "effective_batch_size": 16,
+        "max_seq_length": 1024,
+        "num_train_epochs": 2.0,
+        "learning_rate": 0.0002,
+        "warmup_ratio": 0.05,
+        "lora_dropout": 0.05,
+        "eval_steps": 20,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "r": 16,
+        "lora_alpha": 32
+      },
+      "print_trainable_parameters": "trainable params: 32,768 || all params: 237,952 || trainable%: 13.7708",
+      "target_modules_matched": [
+        "down_proj",
+        "gate_proj",
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "up_proj",
+        "v_proj"
+      ],
+      "lora_module_count": 56,
+      "dry_run_note": "Tiny randomly initialized Qwen3Config CPU pipeline test; NOT real model quality results."
+    }
+  },
+  "l5_merge": {
+    "schema_version": "exp04.merge_metrics/v1",
+    "source_run": "L2",
+    "adapter_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora/results/dry_run/outputs/L2/adapter",
+    "dry_run": true,
+    "base_precision": "float32_cpu_dry_run",
+    "evaluated_count": 4,
+    "max_new_tokens": 8,
+    "nf4_merge_policy": "refuse merge on quantized/Nf4 modules; dequantize to BF16 before merge",
+    "nf4_safety_check": {
+      "policy": "never merge in-place on NF4; dequantize base to BF16/FP32 first, add Delta W, export float checkpoint or recalibrate",
+      "quantized_modules_found": [],
+      "config_quantization_present": false,
+      "adapter_trained_with_nf4": false,
+      "passed": true,
+      "explanation": "NF4 stores base weights as packed 4-bit integers with quantization scales. Adding a floating-point Delta W directly to packed integer tensors is impossible or causes catastrophic truncation if re-quantized to 4-bit. A safe QLoRA merge requires dequantizing base weights to BF16/FP32, adding (alpha/r)*B*A in high precision, and exporting a floating-point (or globally calibrated) checkpoint. L5 uses the BF16 L2 adapter."
+    },
+    "table": {
+      "dynamic": {
+        "configuration": "L2 Dinámico (PeftModel)",
+        "vram_inference_gb": 0.0,
+        "unified_rss_gb": 0.514191,
+        "ms_per_tok": 3.658564,
+        "tok_per_s": 273.3313,
+        "max_logit_diff_linf": "reference",
+        "identical_tokens_pct": 100.0
+      },
+      "merged": {
+        "configuration": "L2 Fusionado (merge_and_unload)",
+        "vram_inference_gb": 0.0,
+        "unified_rss_gb": 0.517223,
+        "ms_per_tok": 2.5468,
+        "tok_per_s": 392.6497,
+        "max_logit_diff_linf": 2.086162567138672e-07,
+        "identical_tokens_pct": 100.0
+      }
+    },
+    "dynamic": {
+      "configuration": "L2 Dinámico (PeftModel)",
+      "total_time_sec": 0.1171,
+      "phase_wall_sec": 0.2396,
+      "total_tokens": 32,
+      "ms_per_tok": 3.658564,
+      "tok_per_s": 273.3313,
+      "peak_cuda_allocated_gb": 0.0,
+      "peak_process_rss_gb": 0.514191,
+      "peak_unified_rss_gb": 0.514191
+    },
+    "merged": {
+      "configuration": "L2 Fusionado (merge_and_unload)",
+      "total_time_sec": 0.0815,
+      "phase_wall_sec": 0.1142,
+      "total_tokens": 32,
+      "ms_per_tok": 2.5468,
+      "tok_per_s": 392.6497,
+      "peak_cuda_allocated_gb": 0.0,
+      "peak_process_rss_gb": 0.517223,
+      "peak_unified_rss_gb": 0.517223
+    },
+    "merge_comparison": {
+      "max_logit_diff_linf": 2.086162567138672e-07,
+      "mean_abs_logit_diff": 3.247261837202586e-08,
+      "logit_comparison_scope": "last prompt-token logits (float32 comparison) over validation samples",
+      "logit_samples_compared": 2,
+      "per_sample_logit_max": [
+        2.1e-07,
+        1.6e-07
+      ],
+      "identical_tokens_count": 32,
+      "compared_tokens_count": 32,
+      "identical_tokens_pct": 100.0,
+      "identical_sequences_count": 4,
+      "identical_sequences_pct": 100.0,
+      "acceptance_identical_tokens_ge_99_9": true,
+      "acceptance_max_logit_diff_lt_1e_2": true,
+      "merged_faster_than_dynamic": true,
+      "h5_pass": true,
+      "bf16_note": "BF16 machine epsilon ~7.8e-3; <1e-5 holds only in FP32 evaluation."
+    },
+    "ms_per_tok": {
+      "dynamic": 3.658564,
+      "merged": 2.5468
+    },
+    "tok_per_s": {
+      "dynamic": 273.3313,
+      "merged": 392.6497
+    },
+    "max_logit_diff_linf": 2.086162567138672e-07,
+    "identical_tokens_pct": 100.0,
+    "merged_saved": null,
+    "artifact_exists": true
+  },
+  "l5_table_flat": {
+    "dynamic": {
+      "ms_per_tok": 3.658564,
+      "tok_per_s": 273.3313,
+      "vram_inference_gb": 0.0,
+      "max_logit_diff_linf": "reference",
+      "identical_tokens_pct": 100.0
+    },
+    "merged": {
+      "ms_per_tok": 2.5468,
+      "tok_per_s": 392.6497,
+      "vram_inference_gb": 0.0,
+      "max_logit_diff_linf": 2.086162567138672e-07,
+      "identical_tokens_pct": 100.0
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "name": "Parametric & Scale Control",
+      "comparison": "L1 vs L2 vs L3 (alpha/r, trainable params monotonic, L3 ~ 4x L2)",
+      "threshold": "alpha/r == 2.0 strictly; trainable params L1 < L2 < L3 and L3 ~ 4x L2; print_trainable_parameters matches counted params",
+      "observed": {
+        "alpha_over_r": {
+          "L1": 2.0,
+          "L2": 2.0,
+          "L3": 2.0,
+          "L4": 2.0
+        },
+        "trainable_params_count": {
+          "L1": 3584,
+          "L2": 32768,
+          "L3": 131072
+        },
+        "l3_over_l2_param_ratio": 4.0,
+        "print_trainable_matches_count": {
+          "L1": true,
+          "L2": true,
+          "L3": true,
+          "L4": true
+        },
+        "monotonic": true,
+        "approx_4x": true
+      },
+      "pass": true
+    },
+    "H2": {
+      "name": "Attention vs All-Linear MLP Gain",
+      "comparison": "L2 (all-linear r=16) vs L1 (q,v r=8)",
+      "threshold": "val_metric(L2) > val_metric(L1) AND min_eval_loss(L2) < min_eval_loss(L1)",
+      "observed": {
+        "val_metric_pct": {
+          "L1": 0.0,
+          "L2": 0.0,
+          "delta_L2_minus_L1": 0.0
+        },
+        "min_eval_loss": {
+          "L1": 7.638376712799072,
+          "L2": 7.636733531951904
+        }
+      },
+      "pass": false
+    },
+    "H3": {
+      "name": "High-Rank Diminishing Returns / Overfit Probe",
+      "comparison": "L3 (r=64) vs L2 (r=16) vs L1",
+      "threshold": "(val_metric(L3) - val_metric(L2)) < (val_metric(L2) - val_metric(L1))",
+      "observed": {
+        "val_metric_pct": {
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0
+        },
+        "gain_L1_to_L2": 0.0,
+        "gain_L2_to_L3": 0.0,
+        "train_eval_loss_gap_L3": 0.001,
+        "canary_loop_detected_L3": 5
+      },
+      "pass": false
+    },
+    "H4": {
+      "name": "QLoRA Memory Savings vs Compute Penalty",
+      "comparison": "L4 (NF4) vs L2 (BF16)",
+      "threshold": "peak_memory(L4) < 0.70*peak_memory(L2) AND avg_epoch_time(L4) > avg_epoch_time(L2) AND |val_metric(L4)-val_metric(L2)| <= 2.0",
+      "observed": {
+        "peak_memory_gb": {
+          "L2": 0.672394,
+          "L4": 0.666355,
+          "ratio_L4_over_L2": 0.991
+        },
+        "avg_epoch_time_sec": {
+          "L2": 2.3447,
+          "L4": 2.5512
+        },
+        "val_metric_pct": {
+          "L2": 0.0,
+          "L4": 0.0,
+          "abs_diff": 0.0
+        },
+        "quantization_applied_L4": false,
+        "optimizer_L4": "adamw_torch",
+        "memory_gate_pass": false,
+        "time_gate_pass": true,
+        "metric_gate_pass": true
+      },
+      "pass": false
+    },
+    "H5": {
+      "name": "Merge Mathematical Equivalence & Latency",
+      "comparison": "L5 merged (merge_and_unload) vs dynamic (PeftModel) on L2",
+      "threshold": "identical_tokens_pct >= 99.9%; ms_per_token(merged) < ms_per_token(dynamic); L_inf logit diff < 1e-2 (BF16)",
+      "observed": {
+        "identical_tokens_pct": 100.0,
+        "max_logit_diff_linf": 2.086162567138672e-07,
+        "ms_per_tok_dynamic": 3.658564,
+        "ms_per_tok_merged": 2.5468,
+        "merged_faster_than_dynamic": true,
+        "evaluated_count": 4
+      },
+      "pass": true
+    },
+    "H6": {
+      "name": "NF4 Merge Safety & Cluster Hygiene",
+      "comparison": "L4 merge policy + all runs memory ceiling <= 60 GiB + canary stability",
+      "threshold": "L4 never merged in-place on NF4 (dequantize-to-BF16 documented); peak unified memory <= 60 GiB every run; zero canary mode-collapse loops",
+      "observed": {
+        "all_runs_peak_unified_le_60_gib": true,
+        "peaks_gib": {
+          "L1": 0.659958,
+          "L2": 0.672394,
+          "L3": 0.672516,
+          "L4": 0.666355
+        },
+        "canary_loop_detected_total": 20,
+        "zero_canary_loops": false,
+        "nf4_safety_passed": true,
+        "l4_never_merged": true,
+        "nf4_policy_documented": true
+      },
+      "pass": false
+    }
+  },
+  "artifact_checks": {
+    "L1": {
+      "present": true,
+      "train_metrics_exists": true,
+      "eval_metrics_exists": true,
+      "failures_10": {
+        "exists": true,
+        "line_count": 10,
+        "exactly_10": true,
+        "schema_ok": true,
+        "required_fields": [
+          "error_type",
+          "gold",
+          "id",
+          "prediction",
+          "prompt"
+        ],
+        "missing_fields": [],
+        "ids": [
+          "val-000001",
+          "val-000002",
+          "val-000003",
+          "val-000004",
+          "val-000005",
+          "val-000006",
+          "val-000007",
+          "val-000008",
+          "val-000009",
+          "val-000010"
+        ],
+        "error_types": [
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output"
+        ],
+        "unique_ids": 10,
+        "all_fields_nonempty": true
+      },
+      "canary": {
+        "exists": true,
+        "schema_ok": true,
+        "prompt_count": 5,
+        "base_count": 5,
+        "adapted_count": 5,
+        "temperature": 0.0,
+        "do_sample": false,
+        "base_loop_detected_count": 5,
+        "adapted_loop_detected_count": 5
+      },
+      "adapter_exists": true
+    },
+    "L2": {
+      "present": true,
+      "train_metrics_exists": true,
+      "eval_metrics_exists": true,
+      "failures_10": {
+        "exists": true,
+        "line_count": 10,
+        "exactly_10": true,
+        "schema_ok": true,
+        "required_fields": [
+          "error_type",
+          "gold",
+          "id",
+          "prediction",
+          "prompt"
+        ],
+        "missing_fields": [],
+        "ids": [
+          "val-000001",
+          "val-000002",
+          "val-000003",
+          "val-000004",
+          "val-000005",
+          "val-000006",
+          "val-000007",
+          "val-000008",
+          "val-000009",
+          "val-000010"
+        ],
+        "error_types": [
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output"
+        ],
+        "unique_ids": 10,
+        "all_fields_nonempty": true
+      },
+      "canary": {
+        "exists": true,
+        "schema_ok": true,
+        "prompt_count": 5,
+        "base_count": 5,
+        "adapted_count": 5,
+        "temperature": 0.0,
+        "do_sample": false,
+        "base_loop_detected_count": 5,
+        "adapted_loop_detected_count": 5
+      },
+      "adapter_exists": true
+    },
+    "L3": {
+      "present": true,
+      "train_metrics_exists": true,
+      "eval_metrics_exists": true,
+      "failures_10": {
+        "exists": true,
+        "line_count": 10,
+        "exactly_10": true,
+        "schema_ok": true,
+        "required_fields": [
+          "error_type",
+          "gold",
+          "id",
+          "prediction",
+          "prompt"
+        ],
+        "missing_fields": [],
+        "ids": [
+          "val-000001",
+          "val-000002",
+          "val-000003",
+          "val-000004",
+          "val-000005",
+          "val-000006",
+          "val-000007",
+          "val-000008",
+          "val-000009",
+          "val-000010"
+        ],
+        "error_types": [
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output"
+        ],
+        "unique_ids": 10,
+        "all_fields_nonempty": true
+      },
+      "canary": {
+        "exists": true,
+        "schema_ok": true,
+        "prompt_count": 5,
+        "base_count": 5,
+        "adapted_count": 5,
+        "temperature": 0.0,
+        "do_sample": false,
+        "base_loop_detected_count": 5,
+        "adapted_loop_detected_count": 5
+      },
+      "adapter_exists": true
+    },
+    "L4": {
+      "present": true,
+      "train_metrics_exists": true,
+      "eval_metrics_exists": true,
+      "failures_10": {
+        "exists": true,
+        "line_count": 10,
+        "exactly_10": true,
+        "schema_ok": true,
+        "required_fields": [
+          "error_type",
+          "gold",
+          "id",
+          "prediction",
+          "prompt"
+        ],
+        "missing_fields": [],
+        "ids": [
+          "val-000001",
+          "val-000002",
+          "val-000003",
+          "val-000004",
+          "val-000005",
+          "val-000006",
+          "val-000007",
+          "val-000008",
+          "val-000009",
+          "val-000010"
+        ],
+        "error_types": [
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output",
+          "empty_output"
+        ],
+        "unique_ids": 10,
+        "all_fields_nonempty": true
+      },
+      "canary": {
+        "exists": true,
+        "schema_ok": true,
+        "prompt_count": 5,
+        "base_count": 5,
+        "adapted_count": 5,
+        "temperature": 0.0,
+        "do_sample": false,
+        "base_loop_detected_count": 5,
+        "adapted_loop_detected_count": 5
+      },
+      "adapter_exists": true
+    }
+  },
+  "missing_runs": [],
+  "validation_errors": []
+}

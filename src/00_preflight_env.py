@@ -106,19 +106,39 @@ def bnb_smoke_test() -> Dict[str, Any]:
         return {"status": "skipped_cuda_unavailable", "version": getattr(bnb, "__version__", "unknown")}
     try:
         torch.cuda.empty_cache()
+        torch.manual_seed(42)
+        # Initialize finite BF16 weights in a plain nn.Linear, copy into Linear4bit,
+        # then move to CUDA (quantization happens on .to("cuda")).
+        src = torch.nn.Linear(64, 64, bias=False).to(torch.bfloat16)
+        with torch.no_grad():
+            src.weight.normal_(mean=0.0, std=0.02)
         layer = bnb.nn.Linear4bit(
             64, 64,
             bias=False,
             quant_type="nf4",
             compress_statistics=True,
             compute_dtype=torch.bfloat16,
-        ).to("cuda")
-        # Initialize the quantized weights deterministically then verify gradients on input.
+        )
+        layer.load_state_dict(src.state_dict())
+        layer = layer.to("cuda")
+        layer.eval()
         x = torch.randn(2, 64, device="cuda", dtype=torch.bfloat16, requires_grad=True)
         out = layer(x)
         loss = out.float().pow(2).mean()
         loss.backward()
         grad_ok = x.grad is not None and bool(torch.isfinite(x.grad).all())
+        # Optional optimizer smoke: L4 default paged_adamw_8bit.
+        paged_ok = None
+        paged_error = None
+        try:
+            p = torch.nn.Parameter(torch.randn(16, device="cuda", dtype=torch.bfloat16))
+            opt = bnb.optim.PagedAdamW8bit([p], lr=1e-3)
+            (p.float().pow(2).sum()).backward()
+            opt.step()
+            paged_ok = bool(torch.isfinite(p).all())
+        except Exception as oe:
+            paged_ok = False
+            paged_error = f"{type(oe).__name__}: {oe}"
         return {
             "status": "pass" if grad_ok else "fail",
             "version": getattr(bnb, "__version__", "unknown"),
@@ -128,6 +148,9 @@ def bnb_smoke_test() -> Dict[str, Any]:
             "compute_dtype": "bfloat16",
             "quant_type": "nf4",
             "double_quant": True,
+            "paged_adamw_8bit_ok": paged_ok,
+            "paged_adamw_8bit_error": paged_error,
+            "init_method": "plain nn.Linear BF16 state_dict -> Linear4bit -> .to('cuda')",
         }
     except Exception as e:
         return {

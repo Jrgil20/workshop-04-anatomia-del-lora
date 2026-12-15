@@ -1,17 +1,17 @@
 {
   "schema_version": "exp04.preflight/v1",
   "experiment": "exp-04-anatomia-del-lora-rango-capas-y-qlora",
-  "checked_at": "2026-12-15T14:53:18+00:00",
+  "checked_at": "2026-12-15T15:10:09+00:00",
   "cpu_safe": true,
   "dry_run": true,
   "seed": 42,
   "min_available_ram_gb_threshold": 60.0,
   "git": {
-    "commit": "7c478efd9e480ea9991425ebd92abe97ecbbedf4",
+    "commit": "a5432c291d458f0944f7a4cf9941ef72c78728f1",
     "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora"
   },
   "hardware": {
-    "captured_at": "2026-12-15T14:53:18+00:00",
+    "captured_at": "2026-12-15T15:10:09+00:00",
     "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
     "system": "Linux",
     "machine": "x86_64",
@@ -19,14 +19,14 @@
     "cpu_count": 8,
     "memory": {
       "total_ram_gb": 15.226,
-      "used_ram_gb": 6.05,
-      "available_ram_gb": 9.176,
-      "psutil_available_gb": 9.176,
+      "used_ram_gb": 5.571,
+      "available_ram_gb": 9.655,
+      "psutil_available_gb": 9.655,
       "swap_total_gb": 19.225,
       "swap_free_gb": 19.225,
       "source": "/proc/meminfo MemAvailable + psutil.virtual_memory"
     },
-    "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi       6.0Gi       1.4Gi       827Mi       9.8Gi       9.2Gi\nSwap:           19Gi          0B        19Gi",
+    "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi       5.6Gi       2.6Gi       770Mi       9.1Gi       9.7Gi\nSwap:           19Gi        24Ki        19Gi",
     "torch_version": "2.15.0+cpu",
     "cuda_available": false,
     "psutil_version": "7.2.2",
@@ -42,9 +42,9 @@
     "bitsandbytes_version": null,
     "nvidia_smi": null
   },
-  "live_mem_available_gb": 9.176,
+  "live_mem_available_gb": 9.655,
   "ram_gate_pass": false,
-  "ram_gate_note": "Live MemAvailable=9.176 GiB vs plan threshold >= 60.0 GiB (read at run time, not a cached 67 GiB snapshot).",
+  "ram_gate_note": "Live MemAvailable=9.655 GiB vs plan threshold >= 60.0 GiB (read at run time, not a cached 67 GiB snapshot).",
   "run_config_validation": {
     "L1": {
       "exists": true,
@@ -77,7 +77,7 @@
   },
   "cuda_unavailable_expected": true,
   "cpu_safe_note": "CPU-safe dry-run mode: CUDA unavailability and RAM<60.0 GiB are recorded as expected non-fatal conditions; tiny model only.",
-  "tiny_model_created": true,
+  "tiny_model_created": false,
   "tiny_model_marker": {
     "kind": "tiny_random_qwen3config_cpu_dry_run_only",
     "random_init": true,

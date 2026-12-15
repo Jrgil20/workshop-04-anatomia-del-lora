@@ -1,0 +1,14 @@
+# EXP-04 direct dependencies (CPU staging; Spark Phase 2 installs CUDA torch wheel + bitsandbytes)
+torch>=2.5
+transformers>=4.51,<5.0
+peft>=0.15
+trl>=0.15
+datasets>=3.4
+accelerate>=1.0
+safetensors>=0.4
+scikit-learn>=1.4
+psutil>=5.9
+pyyaml>=6.0
+numpy>=1.26
+# Optional on NVIDIA DGX Spark (aarch64 + CUDA 13.0) for L4 QLoRA NF4:
+# bitsandbytes>=0.45

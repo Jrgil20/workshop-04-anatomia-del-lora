@@ -35,6 +35,7 @@ from exp04_common import (  # noqa: E402
     analyze_repetition,
     assert_is_tiny_model_dir,
     cleanup_cuda,
+    disable_sampling_generation_config,
     evaluate_json_prediction,
     git_commit,
     hardware_snapshot,
@@ -242,6 +243,8 @@ def main() -> int:
             model.config.use_cache = True
         except Exception:
             pass
+        disable_sampling_generation_config(base_model)
+        disable_sampling_generation_config(model)
 
         data_dir = Path(args.data_dir).resolve() if args.data_dir else None
         if data_dir is not None:

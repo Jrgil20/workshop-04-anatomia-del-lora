@@ -1,0 +1,96 @@
+# EXP-04 requirements.lock — exact pinned versions observed in shared staging venv
+# Environment: Linux x86_64, Python 3.12.3, /tmp/opencode/staging-venv (CPU-only staging)
+# Generated: 2026-12-15 from /tmp/opencode/staging-venv/bin/pip freeze (filtered full snapshot below)
+# NOTE for Spark Phase 2: install the aarch64 CUDA wheel for torch matching GB10/CUDA 13.0,
+# install bitsandbytes (optional L4 NF4 smoke-tested in preflight), then re-freeze this lock in
+# ~/lab-ia-local/exp-04/.venv. The CPU staging torch wheel below is NOT installable on aarch64 CUDA.
+#
+# Direct required stack pins:
+accelerate==1.16.0
+datasets==5.0.1
+numpy==2.5.5
+peft==0.22.0
+psutil==7.2.2
+PyYAML==6.0.5
+safetensors==0.8.0
+scikit-learn==1.10.0
+torch==2.15.0+cpu
+transformers==4.57.6
+trl==1.20.0
+# Optional L4 QLoRA backend on Spark aarch64 Linux (not installed on CPU laptop; PyPI latest pin):
+bitsandbytes==0.51.0 ; sys_platform == "linux" and platform_machine == "aarch64"
+#
+# Full shared staging venv freeze snapshot (transitive closure):
+accelerate==1.16.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+cloudpickle==3.1.3
+contourpy==1.4.0
+cycler==0.12.1
+datasets==5.0.1
+datasketch==2.0.0
+dill==0.4.1
+filelock==4.2.4
+fonttools==4.69.1
+frozenlist==1.8.0
+fsspec==2026.6.0
+h11==0.16.0
+hf-xet==1.8.2
+httpcore==1.0.9
+httpx==0.29.0
+huggingface_hub==0.36.2
+idna==3.22
+Jinja2==3.1.6
+joblib==1.6.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+kiwisolver==1.5.1
+MarkupSafe==3.0.3
+matplotlib==3.11.2
+mpmath==1.3.0
+multidict==7.2.1
+multiprocess==0.70.19
+narwhals==2.31.0
+networkx==3.7
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+peft==0.22.0
+pillow==13.0.0
+propcache==0.5.4
+protobuf==7.37.0
+psutil==7.2.2
+pyarrow==26.0.1
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyparsing==3.3.3
+python-dateutil==4.0.0
+PyYAML==6.0.5
+referencing==0.37.0
+regex==2026.12.10
+requests==2.34.2
+rpds-py==2026.9.1
+safetensors==0.8.0
+scikit-learn==1.10.0
+scipy==1.18.1
+sentencepiece==0.2.3
+setuptools==78.1.0
+sympy==1.14.0
+threadpoolctl==3.8.0
+tokenizers==0.22.2
+torch==2.15.0+cpu
+tqdm==4.70.1
+transformers==4.57.6
+trl==1.20.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+xxhash==4.1.0
+yarl==1.25.1

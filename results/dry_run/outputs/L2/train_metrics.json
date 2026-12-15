@@ -4,18 +4,18 @@
   "run_id": "L2",
   "description": "LoRA estándar moderno: todas las lineales",
   "dry_run": true,
-  "created_at": "2026-12-15T14:54:57+00:00",
+  "created_at": "2026-12-15T15:10:54+00:00",
   "seed": 42,
   "git": {
-    "commit": "7c478efd9e480ea9991425ebd92abe97ecbbedf4",
+    "commit": "a5432c291d458f0944f7a4cf9941ef72c78728f1",
     "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-04-anatomia-del-lora-rango-capas-y-qlora"
   },
   "hardware_snapshot": {
     "memory": {
       "total_ram_gb": 15.226,
-      "used_ram_gb": 6.267,
-      "available_ram_gb": 8.959,
-      "psutil_available_gb": 8.959,
+      "used_ram_gb": 6.343,
+      "available_ram_gb": 8.883,
+      "psutil_available_gb": 8.883,
       "swap_total_gb": 19.225,
       "swap_free_gb": 19.225,
       "source": "/proc/meminfo MemAvailable + psutil.virtual_memory"
@@ -51,7 +51,7 @@
       },
       "note": "Randomly initialized tiny Qwen3Config for CPU pipeline dry-runs; NOT real model weights."
     },
-    "load_seconds": 0.0613,
+    "load_seconds": 0.0574,
     "torch_dtype": "float32_dry_run"
   },
   "tokenizer": {
@@ -139,35 +139,31 @@
   "trainable_params_count": 32768,
   "total_params_count": 237952,
   "trainable_params_pct": 13.770845,
-  "adapter_size_mb": 0.254274,
-  "adapter_bytes": 266626,
+  "adapter_size_mb": 0.134815,
+  "adapter_bytes": 141364,
   "adapter_files": {
     "README.md": 5430,
     "adapter_config.json": 1318,
-    "adapter_model.safetensors": 134616,
-    "chat_template.jinja": 532,
-    "special_tokens_map.json": 513,
-    "tokenizer.json": 123319,
-    "tokenizer_config.json": 898
+    "adapter_model.safetensors": 134616
   },
   "peak_cuda_allocated_gb": 0.0,
   "peak_cuda_reserved_gb": 0.0,
-  "peak_process_rss_gb": 0.667885,
-  "peak_unified_rss_gb": 0.667885,
-  "peak_memory_gb": 0.667885,
+  "peak_process_rss_gb": 0.672394,
+  "peak_unified_rss_gb": 0.672394,
+  "peak_memory_gb": 0.672394,
   "memory_telemetry": {
-    "baseline_rss_gb": 0.470032,
-    "peak_process_rss_gb": 0.667885,
+    "baseline_rss_gb": 0.468178,
+    "peak_process_rss_gb": 0.672394,
     "peak_cuda_allocated_gb": 0.0,
     "peak_cuda_reserved_gb": 0.0,
-    "peak_unified_rss_gb": 0.667885,
-    "peak_memory_gb": 0.667885,
+    "peak_unified_rss_gb": 0.672394,
+    "peak_memory_gb": 0.672394,
     "unified_formula": "peak_process_rss_gb + peak_cuda_allocated_gb (conservative upper bound)",
     "samples": 13
   },
-  "train_runtime_sec": 0.9482,
-  "trainer_reported_train_runtime": 0.7328,
-  "avg_epoch_time_sec": 1.8964,
+  "train_runtime_sec": 1.1724,
+  "trainer_reported_train_runtime": 0.9989,
+  "avg_epoch_time_sec": 2.3447,
   "epochs_completed": 0.5,
   "global_step": 2,
   "steps_per_epoch": 4,
@@ -198,9 +194,9 @@
   "final_eval_loss": 7.636733531951904,
   "final_eval_metrics": {
     "eval_loss": 7.636733531951904,
-    "eval_runtime": 0.0785,
-    "eval_samples_per_second": 152.924,
-    "eval_steps_per_second": 38.231,
+    "eval_runtime": 0.1011,
+    "eval_samples_per_second": 118.703,
+    "eval_steps_per_second": 29.676,
     "epoch": 0.5
   },
   "early_stop_triggered": false,

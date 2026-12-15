@@ -445,12 +445,13 @@ def main() -> int:
                 rises = 0
         early_stop_triggered = max_rises >= 2
 
-        # Save adapter artifacts.
+        # Save adapter artifacts only (adapter weights + config; tokenizer stays with base model).
         lora_model.save_pretrained(str(adapter_dir), safe_serialization=True)
-        try:
-            tokenizer.save_pretrained(str(adapter_dir))
-        except Exception:
-            pass
+        # Remove any stale tokenizer files copied by earlier versions so adapter size reflects weights only.
+        for stale in ("tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "chat_template.jinja"):
+            stale_path = adapter_dir / stale
+            if stale_path.exists():
+                stale_path.unlink()
         size_info = adapter_size_mb(adapter_dir)
 
         # Timing per epoch.
